@@ -1,9 +1,10 @@
-# thsckdgus1004-stack.github.io
+# sangokxi-hills.github.io
 
 산곡역 자이 힐스테이트 하늘채 분양 안내 페이지 (GitHub Pages 사용자 사이트)
 
-- 큰글씨판(어르신·모바일 가독성): https://thsckdgus1004-stack.github.io/sangokxi-plus/
-- 기본판: https://thsckdgus1004-stack.github.io/sangokxi/
+- 큰글씨판(어르신·모바일 가독성): https://sangokxi-hills.github.io/sangokxi-plus/
+- 기본판: https://sangokxi-hills.github.io/sangokxi/
+- 짧은 주소(큰글씨판이 바로 열림): https://sangokxi-hills.github.io/
 - 분양문의 1800-8919
 
 ## 구성
@@ -11,11 +12,12 @@
 |---|---|
 | `sangokxi-plus/index.html` | 큰글씨판 (원본: `sangokxi-info/sangokxi-plus`) |
 | `sangokxi/index.html` | 기본판 (원본: `sangokxi-info/sangokxi`) |
-| `sangokxi-plus/og-image.jpg`, `sangokxi/og-image.jpg` | 카카오톡·문자 미리보기 이미지 |
-| `index.html` | 루트 접속 시 큰글씨판으로 이동 |
+| `index.html` | 루트 = 큰글씨판 본문 (짧은 주소로 접속하면 큰글씨판이 바로 표시) |
+| `og-image.jpg` | 루트 짧은 주소의 카카오톡·문자 미리보기 이미지 |
+| `sangokxi-plus/og-image.jpg`, `sangokxi/og-image.jpg` | 각 페이지의 미리보기 이미지 |
 
 ## 방문예약 폼 연동
-두 페이지의 하단 "관심고객 등록(방문예약)" 폼은 Google Forms
+`index.html`, `sangokxi-plus/index.html`, `sangokxi/index.html` 세 페이지의 하단 "관심고객 등록(방문예약)" 폼은 Google Forms
 `산곡역 자이힐스 방문예약 & 주차등록`(formId `1P4NYco11sUy7OW8zmVNVYY8lwE853Hwrph3l9Z80i6c`)으로
 직접 전송됩니다. 제출하면 응답이 구글폼 응답 목록(및 연결된 스프레드시트)에 쌓입니다.
 
