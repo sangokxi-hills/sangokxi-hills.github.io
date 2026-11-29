@@ -5,6 +5,7 @@
 - 큰글씨판(어르신·모바일 가독성): https://sangokxi-hills.github.io/sangokxi-plus/
 - 기본판: https://sangokxi-hills.github.io/sangokxi/
 - 짧은 주소(큰글씨판이 바로 열림): https://sangokxi-hills.github.io/
+- 통합 링크 허브(인스타그램·블로그 프로필 링크용): https://sangokxi-hills.github.io/link/
 - 분양문의 1800-8919
 
 ## 구성
@@ -13,6 +14,7 @@
 | `sangokxi-plus/index.html` | 큰글씨판 (원본: `sangokxi-info/sangokxi-plus`) |
 | `sangokxi/index.html` | 기본판 (원본: `sangokxi-info/sangokxi`) |
 | `index.html` | 루트 = 큰글씨판 본문 (짧은 주소로 접속하면 큰글씨판이 바로 표시) |
+| `link/index.html` | 통합 링크 허브 — 방문예약·카카오톡 상담·전화·블로그를 한 화면에 (인스타·블로그 유입용) |
 | `og-image.jpg` | 루트 짧은 주소의 카카오톡·문자 미리보기 이미지 |
 | `sangokxi-plus/og-image.jpg`, `sangokxi/og-image.jpg` | 각 페이지의 미리보기 이미지 |
 
