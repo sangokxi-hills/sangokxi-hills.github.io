@@ -193,18 +193,20 @@
         closeOverlay(welcome);
       });
     }
-    var popCta = $("#popCta");
-    if (popCta) {
-      popCta.addEventListener("click", function (e) {
-        e.preventDefault();
-        closeOverlay(welcome);
-        var target = document.getElementById("visit");
-        window.setTimeout(function () {
-          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-          window.setTimeout(function () { var n = $("#fName"); if (n) n.focus({ preventScroll: true }); }, 620);
-        }, 180);
-      });
+    function gotoVisitFromPopup(e) {
+      e.preventDefault();
+      closeOverlay(welcome);
+      var target = document.getElementById("visit");
+      window.setTimeout(function () {
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.setTimeout(function () { var n = $("#fName"); if (n) n.focus({ preventScroll: true }); }, 620);
+      }, 180);
     }
+    var popCta = $("#popCta");
+    if (popCta) popCta.addEventListener("click", gotoVisitFromPopup);
+    $$("[data-pop-goto]", welcome).forEach(function (el) {
+      el.addEventListener("click", gotoVisitFromPopup);
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -422,7 +424,7 @@
      reservation shortcuts (header / drawer / hero / quick bar)
   ------------------------------------------------------------------ */
   $$('a[href="#visit"]').forEach(function (a) {
-    if (a.id === "popCta") return;
+    if (a.id === "popCta" || a.hasAttribute("data-pop-goto")) return;
     a.addEventListener("click", function (ev) {
       var target = document.getElementById("visit");
       if (!target) return;

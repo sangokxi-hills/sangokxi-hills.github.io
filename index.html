@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/hero-ao.webp">
-<link rel="stylesheet" href="assets/site.css?v=20261130j">
+<link rel="stylesheet" href="assets/site.css?v=20261130k">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -829,31 +829,16 @@
 <div class="pop" id="welcome" hidden>
   <div class="pop-bg" data-pop-close></div>
   <div class="pop-card" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+    <h2 class="sr-only" id="popTitle">방문만 해도 사은품 증정 — 방문예약 안내</h2>
     <button class="pop-x" type="button" data-pop-close aria-label="팝업 닫기">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <div class="pop-visual">
-      <img src="assets/img/hero-ao.webp" alt="" aria-hidden="true" loading="lazy">
-      <div class="vt">
-        <small>Visit Reservation</small>
-        <b class="num">2,706</b>
-        <span>GS · 현대 · 코오롱<br>7호선 산곡역 5·6번 출구 앞</span>
-      </div>
-    </div>
-    <div class="pop-body">
-      <p class="eyebrow">Sangok Xi Hillstate &amp; Hanulche</p>
-      <h2 id="popTitle">산곡역 자이 힐스테이트<span>&amp; 하늘채</span></h2>
-      <p class="pop-lead">2,706세대 대단지 · 일반분양 1,289세대<br>방문 전 아래 혜택을 확인해 보세요.</p>
-      <ul class="pop-list">
-        <li><b>선착순 동·호 지정</b><span>잔여 세대에 한해 현장 상담으로 지정</span></li>
-        <li><b>약 1,200만 원 상당 무상옵션 6종</b><span>계약고객 대상 · 타입·층에 따라 일부 상이</span></li>
-        <li><b>방문예약 사은품 안내</b><span>견본주택 방문 시 현장에서 안내</span></li>
-      </ul>
-      <div class="pop-actions">
-        <a class="btn btn--gold btn--block" href="#visit" id="popCta">방문예약 바로가기</a>
-        <button class="btn btn--line btn--block" type="button" id="popToday">오늘 하루 보지 않기</button>
-      </div>
-      <p class="pop-note">계약 조건·잔여 세대는 상담 시 안내 · 견본주택 10:00 ~ 18:00 · <b class="num">1800-8919</b></p>
+    <a class="pop-media" href="#visit" data-pop-goto aria-label="사은품 안내 이미지 — 방문예약 바로가기">
+      <img src="assets/img/popup-gift.webp" alt="지금, 방문만 해도 특별한 혜택! 방문만 해도 사은품 증정 — 여행용 미니캐리어, 제주 항공여행권(선착순 증정)" width="500" height="700">
+    </a>
+    <div class="pop-actions">
+      <a class="btn btn--gold btn--block" href="#visit" id="popCta">방문예약 바로가기</a>
+      <button class="pop-today" type="button" id="popToday">오늘 하루 보지 않기</button>
     </div>
   </div>
 </div>
@@ -874,6 +859,6 @@
   </div>
 </div>
 
-<script src="assets/site.js?v=20261130j" defer></script>
+<script src="assets/site.js?v=20261130k" defer></script>
 </body>
 </html>
