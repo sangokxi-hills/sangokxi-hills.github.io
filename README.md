@@ -6,6 +6,7 @@
 - 기본판: https://sangokxi-hills.github.io/sangokxi/
 - 짧은 주소(큰글씨판이 바로 열림): https://sangokxi-hills.github.io/
 - 통합 링크 허브(인스타그램·블로그 프로필 링크용): https://sangokxi-hills.github.io/link/
+- 광고 전용 랜딩(메타 광고 착지 페이지): https://sangokxi-hills.github.io/ad/
 - 분양문의 1800-8919
 
 ## 구성
@@ -15,6 +16,8 @@
 | `sangokxi/index.html` | 기본판 (원본: `sangokxi-info/sangokxi`) |
 | `index.html` | 루트 = 큰글씨판 본문 (짧은 주소로 접속하면 큰글씨판이 바로 표시) |
 | `link/index.html` | 통합 링크 허브 — 방문예약·카카오톡 상담·전화·블로그를 한 화면에 (인스타·블로그 유입용) |
+| `ad/index.html` | 광고 전용 원페이지 랜딩 — 가치→라이프→조건→방문예약, 상·하단 고정 CTA (검색 비노출 noindex) |
+| `ad/img/*.webp`, `ad/img/og.jpg` | 랜딩용 최적화 이미지(공식 조감도·감성보드 WebP) |
 | `og-image.jpg` | 루트 짧은 주소의 카카오톡·문자 미리보기 이미지 |
 | `sangokxi-plus/og-image.jpg`, `sangokxi/og-image.jpg` | 각 페이지의 미리보기 이미지 |
 
@@ -29,5 +32,11 @@
 | 연락처 | `entry.1738718895` |
 | 방문 희망 시간 | `entry.1263458129_year/_month/_day/_hour/_minute` |
 | 개인정보 동의 | `entry.78958199` = `동의합니다` |
+| [선택] 광고성 정보 수신 동의 | `entry.541821447` = `동의합니다` (체크한 경우만) |
+| 방문 희망 시간대(선택) | `entry.555855829` = `10:00`~`18:00` |
 
 페이지의 `관심 평형` 항목은 구글폼에 해당 질문이 없어 전송하지 않습니다(화면 요약에만 표시).
+
+`ad/index.html`의 방문예약 폼은 같은 구글폼으로 전송하며, 날짜+시간대를 1시간 단위로 받아
+`방문 희망 시간`(연·월·일·시)과 `방문 희망 시간대(선택)` 두 칸에 함께 기록합니다.
+메타 광고는 이 `/ad/` 페이지로만 보내고 인스턴트 양식은 쓰지 않습니다.
