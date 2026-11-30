@@ -302,13 +302,7 @@ h2{
   font-family:inherit;font-size:16px;letter-spacing:-.01em;
   -webkit-appearance:none;appearance:none;
 }
-/* 날짜 입력은 브라우저 기본 동작(세그먼트 입력·달력)을 유지합니다 */
-.af input[type=date]{
-  width:100%;min-height:48px;padding:0 10px;border-radius:11px;
-  border:1px solid #D8CEBD;background:#FDFCF9;color:var(--ink);
-  font-family:inherit;font-size:15px;letter-spacing:-.01em;
-}
-.af input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
+
 .af select{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23425260' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 11px center;background-size:16px;
@@ -608,7 +602,9 @@ h2{
           <div class="af-grid2">
             <div class="af-row">
               <label for="aDate">방문 희망 날짜 <i>*</i></label>
-              <input type="date" id="aDate" name="date" required>
+              <select id="aDate" name="date" required>
+                <option value="">선택</option>
+              </select>
             </div>
             <div class="af-row">
               <label for="aSlot">방문 시간대 <i>*</i></label>
@@ -754,12 +750,21 @@ h2{
   var fMkt = document.getElementById("aMarketing");
   var sending = false;
 
-  /* 오늘 이후만 선택 */
+  /* 오늘부터 30일치 날짜를 목록으로 채움 (달력 위젯 없이 한 번에 선택) */
   (function () {
+    var DAY = ["일", "월", "화", "수", "목", "금", "토"];
     var now = new Date();
-    var m = String(now.getMonth() + 1).padStart(2, "0");
-    var d = String(now.getDate()).padStart(2, "0");
-    fDate.min = now.getFullYear() + "-" + m + "-" + d;
+    for (var i = 0; i < 30; i++) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      var y = d.getFullYear();
+      var m = String(d.getMonth() + 1).padStart(2, "0");
+      var dd = String(d.getDate()).padStart(2, "0");
+      var opt = document.createElement("option");
+      opt.value = y + "-" + m + "-" + dd;
+      opt.textContent = (i === 0 ? "오늘 " : i === 1 ? "내일 " : "") +
+        (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + DAY[d.getDay()] + ")";
+      fDate.appendChild(opt);
+    }
   })();
 
   function err(input, id, msg) {
@@ -791,7 +796,6 @@ h2{
   function checkWhen() {
     var ok = true;
     if (!fDate.value) ok = err(null, "eWhen", "방문 희망 날짜를 선택해 주세요.");
-    else if (fDate.min && fDate.value < fDate.min) ok = err(null, "eWhen", "오늘 이후 날짜를 선택해 주세요.");
     else if (!fSlot.value) ok = err(null, "eWhen", "방문 시간대를 선택해 주세요.");
     else ok = err(null, "eWhen", "");
     return ok;
