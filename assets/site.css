@@ -211,7 +211,7 @@ h1,h2,h3,h4,h5,p{margin:0}
 .hero-stats .v em{font-style:normal;font-family:var(--serif);font-size:22px;color:var(--gold-light);margin-right:2px}
 
 .scroll-cue{
-  position:absolute;right:44px;bottom:118px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;
+  position:absolute;right:88px;bottom:118px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;
   font-family:var(--serif);font-size:9px;letter-spacing:.28em;color:rgba(231,210,168,.55);writing-mode:vertical-rl;
 }
 .scroll-cue i{width:1px;height:52px;background:linear-gradient(var(--gold),transparent);animation:cue 2.4s ease-in-out infinite}
