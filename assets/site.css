@@ -545,8 +545,9 @@ h1,h2,h3,h4,h5,p{margin:0}
 .pop-media{display:block;background:#0B1B2B;line-height:0;cursor:pointer}
 .pop-media:focus-visible{outline:2px solid var(--gold-2);outline-offset:-3px}
 .pop-media img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;margin:0 auto}
-.pop-actions{display:grid;gap:4px;padding:12px 12px 10px;background:#0B1B2B}
+.pop-actions{display:grid;gap:4px;padding:12px 12px 12px;background:#0B1B2B}
 .pop-actions .btn{min-height:50px;font-size:13.5px;letter-spacing:.02em}
+.pop-actions .btn--gold:focus-visible{outline-color:rgba(255,255,255,.85);outline-offset:2px}
 .pop-today{display:block;width:max-content;min-height:36px;margin:0 auto;padding:0 10px;background:none;border:0;cursor:pointer;font-family:inherit;font-size:11.5px;color:rgba(255,255,255,.6);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.28);transition:color .2s}
 .pop-today:hover,.pop-today:focus-visible{color:rgba(255,255,255,.9)}
 @supports (height:100dvh){
