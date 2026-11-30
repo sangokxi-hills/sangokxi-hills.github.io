@@ -435,27 +435,30 @@ h1,h2,h3,h4,h5,p{margin:0}
 /* ==========================================================================
    FAQ
    ========================================================================== */
-.faq{max-width:900px;margin:0 auto;border-top:1px solid var(--line-2)}
-.faq details{border-bottom:1px solid var(--line-2)}
-.faq summary{
-  list-style:none;cursor:pointer;padding:22px 54px 22px 6px;position:relative;
-  font-size:15.5px;font-weight:600;line-height:1.6;display:flex;gap:14px;align-items:flex-start;
-  transition:color .2s;letter-spacing:-.02em;
+.faq{display:block;max-width:900px;margin:0 auto;border-top:1px solid var(--line-2)}
+.faq-item{border-bottom:1px solid var(--line-2)}
+.faq-q{
+  width:100%;display:flex;gap:14px;align-items:flex-start;text-align:left;
+  padding:22px 58px 22px 6px;position:relative;
+  font-size:15.5px;font-weight:600;line-height:1.6;letter-spacing:-.02em;
+  transition:color .2s;
 }
-.faq summary::-webkit-details-marker{display:none}
-.faq summary .q{font-family:var(--serif);color:var(--gold-2);font-size:13px;letter-spacing:.08em;padding-top:3px;flex:none}
-.faq summary::marker{content:none;display:none}
-.faq summary::after{
-  content:"";position:absolute;right:10px;top:50%;width:14px;height:14px;margin-top:-7px;
-  background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);
+.faq-q .q{font-family:var(--serif);color:var(--gold-2);font-size:13px;letter-spacing:.08em;padding-top:3px;flex:none}
+.faq-q .t{flex:1}
+.faq-q::after{
+  content:"";position:absolute;right:12px;top:50%;width:14px;height:14px;margin-top:-7px;
+  background-image:linear-gradient(#2A2F36,#2A2F36),linear-gradient(#2A2F36,#2A2F36);
   background-size:14px 1px,1px 14px;background-position:center center,center center;background-repeat:no-repeat;
-  color:#2A2F36;transition:background-size .25s,color .25s;
+  transition:background-size .25s;
 }
-.faq details[open] summary::after{background-size:14px 1px,1px 0;color:var(--gold-2)}
-.faq details[open] summary{color:var(--gold-2)}
-.faq .a{padding:0 54px 26px 34px;font-size:14px;line-height:1.9;color:#4B5057}
-.faq .a b{color:var(--ink)}
-.faq .a .sub{display:block;margin-top:10px;font-size:12px;color:var(--muted-2);line-height:1.75}
+.faq-item.open .faq-q{color:var(--gold-2)}
+.faq-item.open .faq-q::after{background-image:linear-gradient(var(--gold-2),var(--gold-2)),linear-gradient(var(--gold-2),var(--gold-2));background-size:14px 1px,1px 0}
+.faq-a{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .34s ease,opacity .3s}
+.faq-item.open .faq-a{grid-template-rows:1fr;opacity:1;visibility:visible}
+.faq-a>.inner{overflow:hidden;font-size:14px;line-height:1.9;color:#4B5057;padding:0 58px 0 34px}
+.faq-item.open .faq-a>.inner{padding-bottom:26px}
+.faq-a .inner>b{color:var(--ink)}
+.faq-a .sub{display:block;margin-top:10px;font-size:12px;color:var(--muted-2);line-height:1.75}
 
 /* ==========================================================================
    VISIT / FORM
@@ -718,8 +721,9 @@ h1,h2,h3,h4,h5,p{margin:0}
   .ft-tel{text-align:left}
   .ft-top{gap:18px}
   .ft-copy{flex-direction:column;gap:6px}
-  .faq summary{font-size:14.5px;padding:18px 40px 18px 2px}
-  .faq .a{padding:0 40px 22px 26px;font-size:13px}
+  .faq-q{font-size:14.5px;padding:18px 44px 18px 2px}
+  .faq-a>.inner{padding:0 44px 0 26px;font-size:13px}
+  .faq-item.open .faq-a>.inner{padding-bottom:22px}
   .gal{gap:8px}
   .lightbox .lb-close{top:-42px}
   .cm-grid{gap:8px}

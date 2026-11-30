@@ -261,6 +261,19 @@
   });
 
   /* ------------------------------------------------------------------
+     FAQ accordion
+  ------------------------------------------------------------------ */
+  $$(".faq-item").forEach(function (item) {
+    var btn = $(".faq-q", item);
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      item.classList.toggle("open", !open);
+    });
+  });
+
+  /* ------------------------------------------------------------------
      visit form -> Google Form
   ------------------------------------------------------------------ */
   var form = $("#visitForm");
