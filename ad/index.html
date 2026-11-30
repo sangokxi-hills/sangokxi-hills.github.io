@@ -286,13 +286,66 @@ h2{
 }
 .badge5 .dot{width:6px;height:6px;border-radius:50%;background:#7FE0AE;box-shadow:0 0 0 3px rgba(127,224,174,.18)}
 .formcard{
-  margin:18px 0 0;border-radius:16px;overflow:hidden;
+  margin:18px 0 0;border-radius:16px;
   background:#fff;border:1px solid rgba(198,162,104,.35);
   box-shadow:0 24px 50px -30px rgba(0,0,0,.9);
+  padding:18px 16px 16px;color:var(--ink);
 }
-.formcard iframe{display:block;width:100%;height:2600px;border:0;background:#fff}
-.formlink{margin:10px 0 0;text-align:center;font-size:11.4px;color:#9FB2C4}
-.formlink a{color:var(--gold-pale);text-decoration:underline;text-underline-offset:3px}
+.af{display:flex;flex-direction:column;gap:13px}
+.af-row{display:flex;flex-direction:column;gap:5px}
+.af-grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.af label{font-size:12.4px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.af label i{font-style:normal;color:#C0463C;font-weight:900}
+.af input[type=text],.af input[type=tel],.af input[type=date],.af select{
+  width:100%;min-height:48px;padding:0 13px;border-radius:11px;
+  border:1px solid #D8CEBD;background:#FDFCF9;color:var(--ink);
+  font-family:inherit;font-size:16px;letter-spacing:-.01em;
+  -webkit-appearance:none;appearance:none;
+}
+.af select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23425260' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;background-size:16px;
+  padding-right:34px;
+}
+.af input:focus,.af select:focus{
+  outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(198,162,104,.18);background:#fff;
+}
+.af input::placeholder{color:#A9A296}
+.af input[aria-invalid=true],.af select[aria-invalid=true]{border-color:#C0463C;background:#FFF8F7}
+.err{margin:0;font-size:11.2px;line-height:1.45;color:#C0463C;min-height:0}
+.err:empty{display:none}
+.agree{
+  display:flex;gap:9px;align-items:flex-start;
+  padding:11px 12px;border-radius:11px;background:#F7F4EF;border:1px solid #E7DFD0;
+  font-size:11.9px;font-weight:700;line-height:1.55;letter-spacing:-.01em;cursor:pointer;word-break:keep-all;
+}
+.agree input{
+  flex:0 0 auto;width:19px;height:19px;margin:1px 0 0;
+  accent-color:var(--gold-deep);border-radius:4px;
+}
+.agree b{color:var(--gold-deep);font-weight:900}
+.agree .det{display:block;margin-top:3px;font-size:10.6px;font-weight:500;color:#7A8794;line-height:1.55}
+.af-submit{
+  margin-top:3px;min-height:54px;border:0;border-radius:13px;
+  background:linear-gradient(162deg,#DEC08B 0%,var(--gold) 46%,#AE8751 100%);
+  color:#25190A;font-family:inherit;font-size:16.5px;font-weight:900;letter-spacing:-.03em;
+  box-shadow:0 10px 22px -14px rgba(168,127,63,.9),inset 0 0 0 1px rgba(255,240,214,.5);
+  cursor:pointer;transition:transform .18s var(--ease),opacity .18s var(--ease);
+}
+.af-submit:active{transform:scale(.985)}
+.af-submit[aria-busy=true]{opacity:.7;pointer-events:none}
+.af-note{margin:0;text-align:center;font-size:11px;color:#8A9099;letter-spacing:-.005em}
+.done{text-align:center;padding:22px 6px 12px}
+.done-ic{
+  width:52px;height:52px;margin:0 auto 12px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(64,160,110,.12);color:#2E8B5E;font-size:26px;font-weight:900;
+}
+.done h3{font-size:18px;font-weight:900;letter-spacing:-.04em;color:var(--ink)}
+.done p{margin:9px 0 0;font-size:12.6px;line-height:1.7;color:var(--ink-mid);word-break:keep-all}
+.done p b{color:var(--gold-deep)}
+.done p a{font-weight:800;color:var(--ink);border-bottom:1px solid var(--gold);padding-bottom:1px}
+@media (max-width:359px){.af-grid2{grid-template-columns:1fr}}
 .visit{
   margin:18px 0 0;padding:16px 17px 15px;border-radius:14px;
   border:1px solid rgba(198,162,104,.22);
@@ -531,13 +584,63 @@ h2{
       <p class="badge5"><span class="dot" aria-hidden="true"></span>접수 후 5분 내 방문 확정 안내</p>
       <p class="lead">성함·연락처·방문 희망 시간만 남겨주세요. 담당자가 확인해 문자로 방문 시간을 확정해 드리고, 주차등록도 미리 해두겠습니다.</p>
 
-      <div class="formcard">
-        <iframe
-          src="https://docs.google.com/forms/d/e/1FAIpQLSdqUy4WBMFuWrciAhOCYx-BhXFupqbf_LggzlmqCD-ial2TWQ/viewform?embedded=true"
-          title="산곡역 자이힐스 방문예약 &amp; 주차등록 신청서"
-          loading="lazy">신청서를 불러오는 중입니다…</iframe>
+      <div class="formcard" id="formcard">
+        <form id="adForm" class="af" novalidate>
+          <div class="af-row">
+            <label for="aName">성함 <i>*</i></label>
+            <input type="text" id="aName" name="name" autocomplete="name" placeholder="예) 홍길동" maxlength="20" required>
+            <p class="err" id="eName" aria-live="polite"></p>
+          </div>
+
+          <div class="af-row">
+            <label for="aPhone">연락처 <i>*</i></label>
+            <input type="tel" id="aPhone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required>
+            <p class="err" id="ePhone" aria-live="polite"></p>
+          </div>
+
+          <div class="af-grid2">
+            <div class="af-row">
+              <label for="aDate">방문 희망 날짜 <i>*</i></label>
+              <input type="date" id="aDate" name="date" required>
+            </div>
+            <div class="af-row">
+              <label for="aSlot">방문 시간대 <i>*</i></label>
+              <select id="aSlot" name="slot" required>
+                <option value="">선택</option>
+                <option>10:00</option><option>11:00</option><option>12:00</option>
+                <option>13:00</option><option>14:00</option><option>15:00</option>
+                <option>16:00</option><option>17:00</option><option>18:00</option>
+              </select>
+            </div>
+          </div>
+          <p class="err" id="eWhen" aria-live="polite"></p>
+
+          <label class="agree" for="aAgree">
+            <input type="checkbox" id="aAgree" required>
+            <span><b>[필수]</b> 개인정보 수집·이용에 동의합니다.
+              <span class="det">수집항목: 성함, 연락처, 방문 희망 날짜·시간 / 이용목적: 방문예약 접수 및 안내 / 보유기간: 방문예약 완료 후 파기</span>
+            </span>
+          </label>
+          <p class="err" id="eAgree" aria-live="polite"></p>
+
+          <label class="agree" for="aMarketing">
+            <input type="checkbox" id="aMarketing">
+            <span><b>[선택]</b> 광고성 정보 수신에 동의합니다.
+              <span class="det">동의하지 않으셔도 예약은 정상 접수됩니다. 새 소식·이벤트를 카카오톡·문자로 보내드립니다.</span>
+            </span>
+          </label>
+
+          <button type="submit" class="af-submit" id="aSubmit">방문예약 접수하기</button>
+          <p class="af-note">접수 후 5분 내 문자로 방문 시간을 확정해 드립니다.</p>
+        </form>
+
+        <div class="done" id="aDone" hidden>
+          <p class="done-ic" aria-hidden="true">✓</p>
+          <h3>방문예약이 접수되었습니다</h3>
+          <p>담당자가 확인해 <b>5분 내</b> 문자로 방문 시간을 확정해 드립니다.<br>
+          주차등록도 미리 해두겠습니다. 급하시면 <a href="tel:1800-8919">1800-8919</a>로 연락 주세요.</p>
+        </div>
       </div>
-      <p class="formlink">신청서가 보이지 않으면 <a href="https://docs.google.com/forms/d/e/1FAIpQLSdqUy4WBMFuWrciAhOCYx-BhXFupqbf_LggzlmqCD-ial2TWQ/viewform" target="_blank" rel="noopener">여기서 바로 열기</a></p>
 
       <div class="visit">
         <dl>
@@ -618,6 +721,137 @@ h2{
   </div>
 </nav>
 </div>
+
+<script>
+(function () {
+  var GF = {
+    action: "https://docs.google.com/forms/d/e/1FAIpQLSdqUy4WBMFuWrciAhOCYx-BhXFupqbf_LggzlmqCD-ial2TWQ/formResponse",
+    entry: {
+      name: "entry.1323426107",
+      phone: "entry.1738718895",
+      when: "entry.1263458129",
+      agree: "entry.78958199",
+      marketing: "entry.541821447",
+      slot: "entry.555855829"
+    }
+  };
+
+  var form = document.getElementById("adForm");
+  var done = document.getElementById("aDone");
+  var btn = document.getElementById("aSubmit");
+  var fName = document.getElementById("aName");
+  var fPhone = document.getElementById("aPhone");
+  var fDate = document.getElementById("aDate");
+  var fSlot = document.getElementById("aSlot");
+  var fAgree = document.getElementById("aAgree");
+  var fMkt = document.getElementById("aMarketing");
+  var sending = false;
+
+  /* 오늘 이후만 선택 */
+  (function () {
+    var now = new Date();
+    var m = String(now.getMonth() + 1).padStart(2, "0");
+    var d = String(now.getDate()).padStart(2, "0");
+    fDate.min = now.getFullYear() + "-" + m + "-" + d;
+  })();
+
+  function err(input, id, msg) {
+    if (input) input.setAttribute("aria-invalid", msg ? "true" : "false");
+    var el = document.getElementById(id);
+    if (el) el.textContent = msg || "";
+    return !msg;
+  }
+
+  fPhone.addEventListener("input", function () {
+    var n = fPhone.value.replace(/\D/g, "").slice(0, 11);
+    if (n.length > 7) fPhone.value = n.slice(0, 3) + "-" + n.slice(3, n.length - 4) + "-" + n.slice(-4);
+    else if (n.length > 3) fPhone.value = n.slice(0, 3) + "-" + n.slice(3);
+    else fPhone.value = n;
+  });
+
+  function checkName() {
+    var v = fName.value.trim();
+    if (!v) return err(fName, "eName", "성함을 입력해 주세요.");
+    if (v.length < 2) return err(fName, "eName", "성함을 2자 이상 입력해 주세요.");
+    return err(fName, "eName", "");
+  }
+  function checkPhone() {
+    var v = fPhone.value.trim();
+    if (!v) return err(fPhone, "ePhone", "연락처를 입력해 주세요.");
+    if (!/^0\d{1,2}-\d{3,4}-\d{4}$/.test(v)) return err(fPhone, "ePhone", "연락처 형식을 확인해 주세요. (예: 010-1234-5678)");
+    return err(fPhone, "ePhone", "");
+  }
+  function checkWhen() {
+    var ok = true;
+    if (!fDate.value) ok = err(null, "eWhen", "방문 희망 날짜를 선택해 주세요.");
+    else if (fDate.min && fDate.value < fDate.min) ok = err(null, "eWhen", "오늘 이후 날짜를 선택해 주세요.");
+    else if (!fSlot.value) ok = err(null, "eWhen", "방문 시간대를 선택해 주세요.");
+    else ok = err(null, "eWhen", "");
+    return ok;
+  }
+  function checkAgree() {
+    if (!fAgree.checked) return err(null, "eAgree", "개인정보 수집·이용에 동의해 주세요.");
+    return err(null, "eAgree", "");
+  }
+
+  fName.addEventListener("blur", checkName);
+  fPhone.addEventListener("blur", checkPhone);
+  fDate.addEventListener("change", checkWhen);
+  fSlot.addEventListener("change", checkWhen);
+  fAgree.addEventListener("change", checkAgree);
+
+  function body() {
+    var parts = [];
+    function add(k, v) { parts.push(encodeURIComponent(k) + "=" + encodeURIComponent(v)); }
+    var d = fDate.value.split("-");
+    var t = fSlot.value.split(":");
+    add(GF.entry.name, fName.value.trim());
+    add(GF.entry.phone, fPhone.value.trim());
+    add(GF.entry.when + "_year", d[0]);
+    add(GF.entry.when + "_month", String(parseInt(d[1], 10)));
+    add(GF.entry.when + "_day", String(parseInt(d[2], 10)));
+    add(GF.entry.when + "_hour", String(parseInt(t[0], 10)));
+    add(GF.entry.when + "_minute", "0");
+    add(GF.entry.agree, "동의합니다");
+    add(GF.entry.slot, fSlot.value);
+    if (fMkt.checked) add(GF.entry.marketing, "동의합니다");
+    add("fvv", "1");
+    add("pageHistory", "0");
+    return parts.join("&");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (sending) return;
+    var ok = checkName() && checkPhone() && checkWhen();
+    ok = checkAgree() && ok;
+    if (!ok) {
+      var bad = form.querySelector('[aria-invalid="true"]');
+      if (bad) bad.focus();
+      return;
+    }
+    sending = true;
+    btn.setAttribute("aria-busy", "true");
+    btn.textContent = "접수 중…";
+
+    fetch(GF.action, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body: body()
+    }).then(function () {
+      form.hidden = true;
+      done.hidden = false;
+      done.scrollIntoView({ block: "center", behavior: "smooth" });
+    }).catch(function () {
+      sending = false;
+      btn.removeAttribute("aria-busy");
+      btn.textContent = "방문예약 접수하기";
+      err(null, "eAgree", "접수하지 못했습니다. 잠시 후 다시 시도하시거나 1800-8919로 연락 주세요.");
+    });
+  });
+})();
+</script>
 
 <!-- ============================================================
   Meta 픽셀 자리 (ID 발급 후 아래 주석을 풀고 YOUR_PIXEL_ID 교체)
