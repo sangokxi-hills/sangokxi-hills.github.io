@@ -693,6 +693,7 @@ h1,h2,h3,h4,h5,p{margin:0}
 @media (max-width:768px){
   .wrap{width:calc(100% - 36px)}
   .hero-in,.hero-stats ul{width:calc(100% - 36px)}
+  .hero::before{background:linear-gradient(180deg,rgba(8,13,20,.84) 0%,rgba(8,13,20,.45) 30%,rgba(8,13,20,.72) 68%,rgba(8,13,20,.94) 100%)}
   .sec{padding:64px 0}
   .facts{grid-template-columns:1fr;gap:0}
   .hero-stats ul{grid-template-columns:1fr 1fr}
