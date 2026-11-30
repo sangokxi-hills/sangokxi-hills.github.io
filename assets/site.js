@@ -142,7 +142,9 @@
     requestAnimationFrame(function () {
       el.classList.add("open");
       updateLock();
-      var first = $("a, button", $(".pop-card, .done-card, figure", el) || el) || $("button", el);
+      var first = el === welcome ? $(".pop-card .btn--gold", el)
+                : el === done ? $("[data-done-close]", el)
+                : $("[data-lb-close]", el);
       if (first) window.setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (e) {} }, 120);
     });
   }
