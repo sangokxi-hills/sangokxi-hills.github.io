@@ -444,7 +444,7 @@ h1,h2,h3,h4,h5,p{margin:0}
 }
 .faq summary::-webkit-details-marker{display:none}
 .faq summary .q{font-family:var(--serif);color:var(--gold-2);font-size:13px;letter-spacing:.08em;padding-top:3px;flex:none}
-.faq summary::marker{content:"";display:none}
+.faq summary::marker{content:none;display:none}
 .faq summary::after{
   content:"";position:absolute;right:10px;top:50%;width:14px;height:14px;margin-top:-7px;
   background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);
