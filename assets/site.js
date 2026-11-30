@@ -145,7 +145,8 @@
       var first = el === welcome ? $(".pop-card .btn--gold", el)
                 : el === done ? $("[data-done-close]", el)
                 : $("[data-lb-close]", el);
-      if (first) window.setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (e) {} }, 120);
+      var fine = !window.matchMedia || !window.matchMedia("(pointer: coarse)").matches;
+      if (first && fine) window.setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (e) {} }, 120);
     });
   }
   function closeOverlay(el) {
