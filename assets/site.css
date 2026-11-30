@@ -539,6 +539,7 @@ h1,h2,h3,h4,h5,p{margin:0}
   transform:translateY(14px) scale(.985);transition:.36s;
 }
 .pop.open .pop-card{transform:none}
+.pop-card:focus,.pop-card:focus-visible{outline:0}
 .pop-x{position:absolute;right:10px;top:10px;z-index:3;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,16,24,.42);border:1px solid rgba(255,255,255,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background .2s}
 .pop-x:hover{background:rgba(10,16,24,.66)}
 .pop-x svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:1.7}

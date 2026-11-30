@@ -142,7 +142,7 @@
     requestAnimationFrame(function () {
       el.classList.add("open");
       updateLock();
-      var first = el === welcome ? $(".pop-card .btn--gold", el)
+      var first = el === welcome ? $(".pop-card[role=dialog]", el)
                 : el === done ? $("[data-done-close]", el)
                 : $("[data-lb-close]", el);
       var fine = !window.matchMedia || !window.matchMedia("(pointer: coarse)").matches;
