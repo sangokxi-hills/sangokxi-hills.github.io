@@ -177,8 +177,8 @@ h1,h2,h3,h4,h5,p{margin:0}
 .hero::before{
   content:"";position:absolute;inset:0;z-index:1;
   background:
-    linear-gradient(180deg,rgba(8,13,20,.72) 0%,rgba(8,13,20,.18) 34%,rgba(8,13,20,.55) 74%,rgba(8,13,20,.92) 100%),
-    linear-gradient(90deg,rgba(8,13,20,.78) 0%,rgba(8,13,20,.2) 62%,rgba(8,13,20,.55) 100%);
+    linear-gradient(180deg,rgba(8,13,20,.74) 0%,rgba(8,13,20,.16) 34%,rgba(8,13,20,.55) 74%,rgba(8,13,20,.92) 100%),
+    linear-gradient(90deg,rgba(8,13,20,.86) 0%,rgba(8,13,20,.5) 42%,rgba(8,13,20,.18) 70%,rgba(8,13,20,.45) 100%);
 }
 .hero-in{position:relative;z-index:2;width:min(1240px,calc(100% - 48px));margin:0 auto;padding:calc(var(--hd) + 56px) 0 34px}
 .hero-tag{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.2em;color:var(--gold-light);text-transform:uppercase;font-family:var(--serif)}
