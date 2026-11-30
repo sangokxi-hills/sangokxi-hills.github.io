@@ -296,12 +296,19 @@ h2{
 .af-grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .af label{font-size:12.4px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
 .af label i{font-style:normal;color:#C0463C;font-weight:900}
-.af input[type=text],.af input[type=tel],.af input[type=date],.af select{
+.af input[type=text],.af input[type=tel],.af select{
   width:100%;min-height:48px;padding:0 13px;border-radius:11px;
   border:1px solid #D8CEBD;background:#FDFCF9;color:var(--ink);
   font-family:inherit;font-size:16px;letter-spacing:-.01em;
   -webkit-appearance:none;appearance:none;
 }
+/* 날짜 입력은 브라우저 기본 동작(세그먼트 입력·달력)을 유지합니다 */
+.af input[type=date]{
+  width:100%;min-height:48px;padding:0 10px;border-radius:11px;
+  border:1px solid #D8CEBD;background:#FDFCF9;color:var(--ink);
+  font-family:inherit;font-size:15px;letter-spacing:-.01em;
+}
+.af input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 .af select{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23425260' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 11px center;background-size:16px;
