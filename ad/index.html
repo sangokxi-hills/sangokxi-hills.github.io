@@ -336,6 +336,30 @@ h2{
 }
 .af-submit:active{transform:scale(.985)}
 .af-submit[aria-busy=true]{opacity:.7;pointer-events:none}
+
+/* CTA 말풍선 배지 : 방문예약 사은품 안내 (접수 버튼 바로 위) */
+.bub-cta{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;
+  width:-moz-fit-content;width:fit-content;max-width:100%;
+  margin:2px auto -4px;padding:8px 15px 7px;
+  border-radius:12px;border:1px solid #EBD79A;
+  background:linear-gradient(180deg,#FFFCEF 0%,#FFF3CC 100%);
+  box-shadow:0 8px 18px -14px rgba(15,17,20,.6),inset 0 1px 0 rgba(255,255,255,.9);
+  text-align:center;line-height:1.4;letter-spacing:-.01em;
+}
+.bub-cta::after{
+  content:"";position:absolute;left:50%;bottom:-7px;width:13px;height:13px;
+  background:#FFF3CC;border-right:1px solid #EBD79A;border-bottom:1px solid #EBD79A;
+  transform:translateX(-50%) rotate(45deg);border-bottom-right-radius:2px;
+}
+.bub-cta .b1{display:block;font-size:13px;font-weight:800;color:#3E2E0C}
+.bub-cta .b1 b{color:#D8452B;font-weight:900}
+.bub-cta .b2{display:block;margin-top:1px;font-size:11px;font-weight:700;color:#9A7322}
+.bub-cta .b2 em{font-style:normal;color:#D8452B;font-weight:900}
+@media (max-width:420px){
+  .bub-cta .b1{font-size:12.4px}
+  .bub-cta .b2{font-size:10.6px}
+}
 .af-note{margin:0;text-align:center;font-size:11px;color:#8A9099;letter-spacing:-.005em}
 .done{text-align:center;padding:22px 6px 12px}
 .done-ic{
@@ -731,6 +755,11 @@ h2{
               <span class="det">동의하지 않으셔도 예약은 정상 접수됩니다. 새 소식·이벤트를 카카오톡·문자로 보내드립니다.</span>
             </span>
           </label>
+
+          <div class="bub-cta" role="note">
+            <span class="b1">🔥 지금 방문예약 시 <b>사은품 증정</b></span>
+            <span class="b2">캐리어 · 제주 항공권 <em>선착순</em></span>
+          </div>
 
           <button type="submit" class="af-submit" id="aSubmit">방문예약 접수하기</button>
           <p class="af-note">접수 후 5분 내 문자로 방문 시간을 확정해 드립니다.</p>
