@@ -201,15 +201,15 @@ h1,h2,h3,h4,h5,p{margin:0}
 /* ==========================================================================
    HERO
    ========================================================================== */
-.hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;background:#DCE7F0;color:var(--navy);overflow:hidden;min-height:min(90vh,820px)}
+.hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;background:#DCE7F0;color:var(--navy);overflow:hidden;min-height:min(82vh,760px)}
 .hero-bg{position:absolute;inset:0}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 46%;transform:scale(1.03);animation:heroZoom 20s ease-out forwards}
 @keyframes heroZoom{to{transform:scale(1)}}
 .hero::before{
   content:"";position:absolute;inset:0;z-index:1;
   background:
-    linear-gradient(180deg,rgba(255,253,249,.92) 0%,rgba(255,253,249,.62) 24%,rgba(255,253,249,.2) 48%,rgba(255,253,249,.72) 82%,var(--paper) 100%),
-    linear-gradient(90deg,rgba(255,253,249,.94) 0%,rgba(255,253,249,.6) 44%,rgba(255,253,249,.05) 78%);
+    linear-gradient(180deg,rgba(255,253,249,.9) 0%,rgba(255,253,249,.42) 14%,rgba(255,253,249,.06) 34%,rgba(255,253,249,.2) 62%,rgba(255,253,249,.72) 88%,var(--paper) 100%),
+    linear-gradient(94deg,rgba(255,253,249,.95) 0%,rgba(255,253,249,.82) 28%,rgba(255,253,249,.34) 52%,rgba(255,253,249,0) 74%);
 }
 .hero-in{position:relative;z-index:2;width:min(1200px,calc(100% - 44px));margin:0 auto;padding:calc(var(--hd) + 48px) 0 28px}
 .hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--coral);background:rgba(255,255,255,.9);border:1px solid rgba(224,82,43,.25);border-radius:999px;padding:7px 15px}
@@ -220,7 +220,7 @@ h1,h2,h3,h4,h5,p{margin:0}
   text-shadow:0 1px 0 rgba(255,255,255,.8),0 10px 34px rgba(255,255,255,.9);
 }
 .hero h1 span{display:block}
-.hero h1 span:last-child{font-size:.72em;margin-top:8px;letter-spacing:-.045em;color:var(--navy-2)}
+.hero h1 span:last-child{font-size:.66em;margin-top:8px;letter-spacing:-.045em;color:var(--navy-2)}
 .hero h1 em{font-style:normal;font-family:var(--serif);color:var(--coral);font-weight:600;padding:0 .08em}
 .hero-lead{margin-top:22px;font-size:clamp(16px,1.7vw,19px);line-height:1.78;color:#26333F;max-width:640px;font-weight:600}
 .hero-lead b{color:var(--coral);font-weight:800}
