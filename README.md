@@ -18,8 +18,15 @@
 | `link/index.html` | 통합 링크 허브 — 방문예약·카카오톡 상담·전화·블로그를 한 화면에 (인스타·블로그 유입용) |
 | `ad/index.html` | 광고 전용 원페이지 랜딩 — 가치→라이프→조건→방문예약, 상·하단 고정 CTA (검색 비노출 noindex) |
 | `ad/img/*.webp`, `ad/img/og.jpg` | 랜딩용 최적화 이미지(공식 조감도·감성보드 WebP) |
+| `assets/img/community/*.webp` | B1F 커뮤니티 8종(피트니스·사우나·GX룸·골프연습장·스크린골프·독서실·게스트하우스·카페라운지) **연출 이미지** — 800/1600px 16:10 WebP 2종, 카드에 `srcset`으로 연결. 실제 시설 사진이 아니므로 카드·섹션에 연출 안내 문구를 함께 노출 |
 | `og-image.jpg` | 루트 짧은 주소의 카카오톡·문자 미리보기 이미지 |
 | `sangokxi-plus/og-image.jpg`, `sangokxi/og-image.jpg` | 각 페이지의 미리보기 이미지 |
+
+## 커뮤니티 섹션 이미지
+`index.html`의 `#community` 카드 이미지는 공식 자료에 시설 사진이 없어 AI로 생성한 **연출 이미지**입니다.
+표시·광고 오해가 없도록 각 카드 우측 상단에 `연출 이미지` 태그를, 카드 하단에
+`※ 위 커뮤니티 이미지는 이해를 돕기 위한 연출 이미지로 실제 시설과 다를 수 있습니다.` 문구를 고정 표기합니다.
+다른 톤의 이미지로 바꾸려면 `assets/img/community/`에 같은 파일명(800/1600 WebP)으로 교체하면 됩니다.
 
 ## 방문예약 폼 연동
 `index.html`, `sangokxi-plus/index.html`, `sangokxi/index.html` 세 페이지의 하단 "관심고객 등록(방문예약)" 폼은 Google Forms
