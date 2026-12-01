@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>QA — 말풍선 배지 모바일 검수</title>
+<style>
+  html,body{margin:0;background:#20242a;font-family:-apple-system,"Malgun Gothic",sans-serif}
+  .row{display:flex;gap:24px;padding:20px}
+  .col{display:flex;flex-direction:column;gap:8px}
+  .cap{color:#cfd6df;font-size:13px;font-weight:700;letter-spacing:-.01em}
+  iframe{width:390px;height:844px;border:0;background:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="col">
+    <span class="cap">메인 https://sangokxi-hills.github.io/ · 390px</span>
+    <iframe id="f1" src="https://sangokxi-hills.github.io/#visit" scrolling="yes"></iframe>
+  </div>
+  <div class="col">
+    <span class="cap">광고 랜딩 https://sangokxi-hills.github.io/ad/ · 390px</span>
+    <iframe id="f2" src="https://sangokxi-hills.github.io/ad/#reserve" scrolling="yes"></iframe>
+  </div>
+</div>
+<script>
+(function(){
+  function prep(fr, sel){
+    try{
+      var d = fr.contentDocument, w = fr.contentWindow;
+      if(!d) return;
+      // 웰컴 팝업이 폼을 가리면 닫는다 (검수용)
+      d.querySelectorAll('[data-pop-close]').forEach(function(b){ if(b.offsetParent!==null) b.click(); });
+      var t = d.querySelector(sel);
+      if(t){ t.scrollIntoView({block:'center'}); }
+    }catch(e){}
+  }
+  function run(){
+    var f1=document.getElementById('f1'), f2=document.getElementById('f2');
+    var i=0;
+    var t=setInterval(function(){
+      prep(f1,'#fSubmit');
+      prep(f2,'#aSubmit');
+      if(++i>12) clearInterval(t);
+    },500);
+  }
+  window.addEventListener('load', run);
+})();
+</script>
+</body>
+</html>
