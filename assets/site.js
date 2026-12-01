@@ -68,7 +68,7 @@
   /* ------------------------------------------------------------------
      nav active state
   ------------------------------------------------------------------ */
-  var navLinks = $$(".hdr-nav a");
+  var navLinks = $$(".hdr-nav a, .qbar a");
   var sections = navLinks.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean);
   if ("IntersectionObserver" in window && sections.length) {
     var navObs = new IntersectionObserver(function (entries) {
