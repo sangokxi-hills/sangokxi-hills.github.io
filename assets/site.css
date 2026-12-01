@@ -412,16 +412,46 @@ h1,h2,h3,h4,h5,p{margin:0}
 .cm-stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 12px;text-align:center;box-shadow:0 16px 36px -32px rgba(14,44,74,.55)}
 .cm-stats b{display:block;font-family:var(--serif);font-size:clamp(24px,2.8vw,32px);color:var(--navy);font-weight:600;line-height:1.1}
 .cm-stats span{display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-top:6px}
-.cm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.5vw,18px)}
 .cm-item{
-  border:1px solid var(--line);border-radius:12px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;
-  background:#fff;transition:transform .25s,border-color .25s,box-shadow .25s;
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 20px 42px -38px rgba(14,44,74,.55);
+  transition:transform .38s cubic-bezier(.2,.7,.3,1),border-color .38s,box-shadow .38s;
 }
-.cm-item:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:var(--shadow-sm)}
-.cm-item svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.cm-item b{font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
-.cm-item small{font-size:12.5px;color:var(--sub);line-height:1.55;font-weight:500}
+.cm-item:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 30px 54px -32px rgba(14,44,74,.45)}
+.cm-item__media{position:relative;margin:0;aspect-ratio:16/10;overflow:hidden;background:var(--cream)}
+.cm-item__media img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.3,1)}
+.cm-item:hover .cm-item__media img{transform:scale(1.055)}
+.cm-item__media::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,33,56,0) 52%,rgba(10,33,56,.34) 100%);
+}
+.cm-item__tag{
+  position:absolute;z-index:2;top:10px;right:10px;
+  font-size:9.5px;font-weight:700;letter-spacing:.02em;line-height:1;color:var(--navy);
+  background:rgba(255,255,255,.88);padding:5px 7px 4px;border-radius:6px;
+  box-shadow:0 4px 12px -8px rgba(14,44,74,.7);
+}
+.cm-item__ic{
+  position:absolute;z-index:2;left:13px;bottom:13px;
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.94);border:1px solid rgba(231,203,146,.9);
+  box-shadow:0 10px 24px -14px rgba(10,33,56,.85);
+}
+.cm-item__ic svg{width:19px;height:19px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cm-item__body{padding:16px 17px 18px;display:flex;flex-direction:column;gap:4px;border-top:2px solid var(--gold-soft)}
+.cm-item__body b{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.28;color:var(--navy)}
+.cm-item__body small{font-size:12.8px;line-height:1.55;font-weight:500;color:var(--sub)}
 .cm-note{margin-top:18px;font-size:12px;color:var(--sub-2)}
+.cm-note--photo{
+  margin-top:14px;margin-bottom:2px;font-size:12.5px;font-weight:600;color:var(--navy);
+  display:flex;gap:6px;align-items:flex-start;background:var(--gold-soft);border:1px solid var(--line);
+  border-left:3px solid var(--gold);border-radius:8px;padding:9px 13px;
+}
+.cm-note--photo span{color:var(--gold-2);font-weight:800;line-height:1.5}
+.cm-note--photo b{font-weight:800;color:var(--gold-2)}
+.cm-note--photo + .cm-note{margin-top:8px}
 
 /* ==========================================================================
    UNIT
@@ -727,6 +757,9 @@ h1,h2,h3,h4,h5,p{margin:0}
 .rv.d1{transition-delay:.08s}
 .rv.d2{transition-delay:.16s}
 .rv.d3{transition-delay:.24s}
+/* 커뮤니티 카드: 리빌(rv) 이후에도 호버 리프트가 바로 동작하도록 우선순위 보정 */
+.cm-grid .cm-item{transition:transform .38s cubic-bezier(.2,.7,.3,1),border-color .38s,box-shadow .38s,opacity .7s cubic-bezier(.2,.6,.2,1)}
+.cm-grid .cm-item:hover{transform:translateY(-5px);transition-delay:0s}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -824,6 +857,14 @@ h1,h2,h3,h4,h5,p{margin:0}
   .gal{gap:8px}
   .lightbox .lb-close{top:-42px}
   .cm-grid{gap:8px}
+  .cm-item{border-radius:13px}
+  .cm-item__body{padding:11px 12px 13px;gap:3px}
+  .cm-item__body b{font-size:16px}
+  .cm-item__body small{font-size:11.6px;line-height:1.5}
+  .cm-item__ic{left:9px;bottom:9px;width:29px;height:29px}
+  .cm-item__ic svg{width:15px;height:15px}
+  .cm-item__tag{top:7px;right:7px;font-size:8.5px;padding:4px 5px 3px}
+  .cm-note--photo{font-size:11.8px;padding:8px 11px}
   .done-card .acts{grid-template-columns:1fr}
   .ticker{height:36px}
   .ticker span{font-size:12px}
