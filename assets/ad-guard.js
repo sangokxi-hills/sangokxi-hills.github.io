@@ -152,19 +152,26 @@
   function path() { return location.pathname; }
 
   function post(data) {
+    /* fetch(keepalive)를 먼저 씀: 페이지를 떠나는 순간에도 전송이 유지되고,
+       구글폼이 돌려주는 리디렉션도 따라간다. sendBeacon은 마지막 대비책. */
+    var ok = false;
     try {
-      if (navigator.sendBeacon) {
-        var blob = new Blob([data], { type: "application/x-www-form-urlencoded;charset=UTF-8" });
-        if (navigator.sendBeacon(CFG.FORM, blob)) return;
+      if (w.fetch) {
+        fetch(CFG.FORM, {
+          method: "POST", mode: "no-cors", keepalive: true, credentials: "omit",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: data
+        });
+        ok = true;
       }
-    } catch (e) {}
-    try {
-      fetch(CFG.FORM, {
-        method: "POST", mode: "no-cors", keepalive: true,
-        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-        body: data
-      });
-    } catch (e) {}
+    } catch (e) { ok = false; }
+    if (!ok) {
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(CFG.FORM, new Blob([data], { type: "application/x-www-form-urlencoded;charset=UTF-8" }));
+        }
+      } catch (e) {}
+    }
   }
 
   function log(kind, reason, extra) {
