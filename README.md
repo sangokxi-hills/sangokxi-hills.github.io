@@ -51,10 +51,11 @@
 ## SEO 기본 세팅
 | 파일 | 내용 |
 |---|---|
-| `robots.txt` | 전체 허용(`Allow: /`) + 네이버 Yeti·다음 Daumoa 허용 + `sitemap.xml` 위치 안내 |
-| `sitemap.xml` | `/`, `/ad/`, `/link/`, `/privacy/` 4개 URL (`lastmod` 갱신 필요) |
+| `robots.txt` | 전체 허용(`Allow: /`) + 네이버 Yeti·다음 Daumoa 허용 + `sitemap.xml` 위치 안내 (noindex 페이지도 크롤러가 읽어야 색인에서 빠지므로 `Disallow`는 쓰지 않음) |
+| `sitemap.xml` | 색인 허용 페이지만 등록 — `/`, `/privacy/` (`/ad/`·`/link/`·`/sangokxi/`·`/sangokxi-plus/`는 noindex라 제외, `lastmod` 갱신 필요) |
 | `index.html` / `ad/index.html` | JSON-LD `ApartmentComplex`(정식 명칭·주소·2,706세대·전화) — `/ad/`는 `RealEstateAgent`(이루다 디벨롭먼트) 함께 |
 
 - 구조화 데이터에는 **화면에 표시된 사실만** 넣습니다. 평점·후기·실적 카운터·`중도금 무이자` 같은 미확인 수치는 넣지 않습니다.
-- 현재 4개 페이지 모두 `<meta name="robots" content="noindex, nofollow">`입니다(검색 비노출 유지). 검색 노출이 필요하면 해당 페이지의 이 한 줄만 제거하면 되고, 그때부터 `robots.txt`·`sitemap.xml`이 실제로 쓰입니다.
+- **검색 노출 정책(2026-12-02 확정)**: 메인 `/`(현재 `index, follow` + canonical)만 검색엔진 색인을 허용합니다. `/ad/`·`/link/`·`/sangokxi/`·`/sangokxi-plus/`는 `<meta name="robots" content="noindex, nofollow">`로 비노출을 유지하고, `/privacy/`는 기존부터 `index,follow`입니다.
+- 노출을 넓히려면 해당 페이지의 meta robots 한 줄을 `index, follow`로 바꾸고 `sitemap.xml`에 그 URL을 추가하면 됩니다.
 - `/ad/`의 신청 동선 안내는 `#process` 섹션(30초 신청 → 5분 내 확정 연락 → 방문·주차등록)입니다. 문구를 바꿀 때는 히어로 `접수 후 5분 내`, 신청 폼 하단 안내, 완료 문구의 `5분 내`와 함께 맞춰 주세요.

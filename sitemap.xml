@@ -1,22 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- 검색 노출 정책: 메인(/), 개인정보처리방침(/privacy/)만 색인 허용.
+     /ad/(광고 랜딩), /link/(링크 허브), /sangokxi/(기본판), /sangokxi-plus/(큰글씨판)는
+     각 페이지 meta robots="noindex, nofollow" 이므로 사이트맵에서 제외합니다. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sangokxi-hills.github.io/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://sangokxi-hills.github.io/ad/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://sangokxi-hills.github.io/link/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://sangokxi-hills.github.io/privacy/</loc>
