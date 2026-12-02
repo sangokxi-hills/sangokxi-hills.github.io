@@ -3,6 +3,7 @@
 
 User-agent: *
 Allow: /
+Disallow: /guard/
 
 # 네이버·다음 검색 로봇도 동일하게 전체 허용
 User-agent: Yeti
@@ -10,10 +11,5 @@ Allow: /
 
 User-agent: Daumoa
 Allow: /
-
-# 운영자용 광고 유입 감시 화면(/guard/)은 검색 비노출
-User-agent: *
-Disallow: /guard/
-Disallow: /guard
 
 Sitemap: https://sangokxi-hills.github.io/sitemap.xml
