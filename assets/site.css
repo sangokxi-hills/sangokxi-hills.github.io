@@ -194,10 +194,8 @@ h1,h2,h3,h4,h5,p{margin:0}
 .drawer ul{display:flex;flex-direction:column}
 .drawer a{display:flex;justify-content:space-between;align-items:center;padding:15px 2px;border-bottom:1px solid var(--line-3);color:var(--navy);font-size:19px;font-weight:800;letter-spacing:-.03em}
 .drawer a span{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold)}
-.drawer-foot{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:18px}
+.drawer-foot{margin-top:auto;display:grid;grid-template-columns:1fr;gap:10px;padding-top:18px}
 .drawer-foot .tel{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px solid var(--navy);border-radius:10px;padding:14px;color:var(--navy);font-size:17px;font-weight:800}
-.drawer-foot .btn--line{background:#fff}
-.drawer-foot .btn.full{grid-column:1/-1;background:#E9FBF5;border-color:#03C199;color:#04604A}
 
 /* ==========================================================================
    HERO
@@ -722,7 +720,7 @@ h1,h2,h3,h4,h5,p{margin:0}
    ========================================================================== */
 .qb{
   position:fixed;left:0;right:0;bottom:0;z-index:60;
-  display:none;grid-template-columns:1.3fr 1fr 1fr .78fr;gap:1px;
+  display:none;grid-template-columns:1.3fr 1fr;gap:1px;
   background:#fff;
   box-shadow:0 -10px 30px -18px rgba(14,44,74,.5);
   padding-bottom:env(safe-area-inset-bottom);
@@ -735,10 +733,6 @@ h1,h2,h3,h4,h5,p{margin:0}
 .qb .qb-tel strong{font-size:16.5px;letter-spacing:-.01em;font-weight:800}
 .qb .qb-cta{background:linear-gradient(135deg,#F2673C,var(--coral-2));color:#fff}
 .qb .qb-cta small{color:rgba(255,255,255,.85)}
-.qb .qb-kakao{background:#F9E14B;color:#3A2C00}
-.qb .qb-kakao small{color:rgba(58,44,0,.65)}
-.qb .qb-talk{background:#03C199;color:#04301F}
-.qb .qb-talk svg{fill:currentColor;stroke:none}
 
 /* desktop floating side rail */
 .side{position:fixed;right:14px;top:50%;translate:0 -50%;z-index:55;display:flex;flex-direction:column;gap:6px;align-items:stretch}
@@ -749,11 +743,6 @@ h1,h2,h3,h4,h5,p{margin:0}
 }
 .side a:hover,.side button:hover{background:var(--navy);border-color:var(--navy);color:#fff}
 .side svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
-.side .kakao{background:#F9E14B;color:#3A2C00;border-color:#EBD22F}
-.side .kakao:hover{background:#F5D900;color:#3A2C00;border-color:#E0C600}
-.side .talk{background:#03C199;color:#04301F;border-color:#02B08A}
-.side .talk svg{fill:currentColor;stroke:none}
-.side .talk:hover{background:#02B08A;color:#04301F;border-color:#019C7C}
 
 /* ==========================================================================
    ANIMATION
