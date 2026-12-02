@@ -100,11 +100,24 @@
   var now0 = Date.now();
   visits = visits.filter(function (v) { return v && v.t > now0 - CFG.VISIT_KEEP; });
   var myVisit = null;
+
+  /* 여러 탭이 동시에 열려 있어도 서로의 기록을 지우지 않도록
+     저장된 목록과 합쳐서 씁니다(시각 기준 중복 제거). */
+  function saveVisits() {
+    var map = {};
+    read(K.visits, []).forEach(function (v) { if (v && v.t) map[v.t] = v; });
+    visits.forEach(function (v) { if (v && v.t) map[v.t] = v; });
+    var arr = Object.keys(map).map(function (k) { return map[k]; })
+      .sort(function (a, b) { return a.t - b.t; });
+    if (arr.length > 300) arr = arr.slice(-300);
+    visits = arr;
+    write(K.visits, arr);
+  }
+
   if (IS_AD) {
     myVisit = { t: now0, b: 0, l: 0 };
     visits.push(myVisit);
-    if (visits.length > 300) visits = visits.slice(-300);
-    write(K.visits, visits);
+    saveVisits();
   }
   function freq() {
     var now = Date.now(), h = 0, dd = 0;
@@ -210,7 +223,7 @@
   function markBounce() {
     if (!myVisit) return;
     myVisit.b = (dwellSec() < CFG.MIN_DWELL && maxScroll < 20 && clicks === 0) ? 1 : 0;
-    write(K.visits, visits);
+    saveVisits();
   }
 
   function suspectReason() {
@@ -308,7 +321,7 @@
     if (leads.length > 100) leads = leads.slice(-100);
     write(K.leads, leads);
 
-    if (myVisit) { myVisit.l = 1; myVisit.b = 0; write(K.visits, visits); }
+    if (myVisit) { myVisit.l = 1; myVisit.b = 0; saveVisits(); }
     log("lead", "form", { dwell: dwellSec() });
   }
 
