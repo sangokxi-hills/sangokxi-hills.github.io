@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>광고 유입 감시 (운영자용) | 산곡역 자이힐스</title>
+<style>
+  :root{--navy:#0B2340;--gold:#C6A268;--ink:#12202F;--muted:#71818F;--line:#E2D9C9;--bg:#F7F4EF;--red:#B4342A}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif;font-size:15px;line-height:1.7;letter-spacing:-.01em}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 80px}
+  h1{font-size:21px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin:0 0 14px}
+  .card h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  .card h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .kpi{border:1px solid var(--line);border-radius:11px;padding:12px 13px;background:#FCFBF9}
+  .kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2}
+  .kpi span{font-size:12px;color:var(--muted)}
+  .kpi.warn b{color:var(--red)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{border-bottom:1px solid #EFEAE1;padding:7px 6px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#EFEAE1;color:#6a5a3d}
+  .pill.red{background:#FBEAE7;color:var(--red)}
+  .pill.ok{background:#E8F2EA;color:#2E6B3E}
+  .note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+  a.btn{display:inline-block;margin:6px 8px 0 0;padding:9px 14px;border-radius:10px;background:var(--navy);color:#fff;text-decoration:none;font-size:13.5px;font-weight:700}
+  a.btn.line{background:#fff;color:var(--navy);border:1px solid var(--line)}
+  code{background:#F0ECE4;padding:1px 5px;border-radius:5px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>광고 유입 감시 <span style="font-size:12px;color:var(--muted);font-weight:400">운영자용 · 이 화면은 검색에 노출되지 않습니다</span></h1>
+  <p class="sub">이 브라우저에 저장된 기록입니다. 이름·연락처·IP는 저장하지 않습니다.</p>
+
+  <div class="card">
+    <h2><span class="dot"></span>이 브라우저 상태</h2>
+    <div class="grid">
+      <div class="kpi"><b id="k1">-</b><span>최근 1시간 광고 유입</span></div>
+      <div class="kpi"><b id="k2">-</b><span>최근 24시간 광고 유입</span></div>
+      <div class="kpi" id="k3box"><b id="k3">-</b><span>1시간 내 5초 미만 이탈</span></div>
+      <div class="kpi" id="k4box"><b id="k4">-</b><span>의심 판정</span></div>
+    </div>
+    <p class="note" id="p1">불러오는 중…</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>최근 기록</h2>
+    <table>
+      <thead><tr><th>시각</th><th>종류</th><th>체류</th><th>스크롤</th><th>유입(1h/24h)</th><th>사유</th></tr></thead>
+      <tbody id="log"><tr><td colspan="6" class="note">기록이 없습니다.</td></tr></tbody>
+    </table>
+    <p class="note">view = 광고 유입 1회, suspect_fraud_click = 반복·초단기 이탈, lead = 방문예약 접수, tel_spam = 전화 버튼 연타, form_block = 중복·도배 차단</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>전체 방문자 통계 보기</h2>
+    <p class="note" style="margin-top:0">모든 방문자의 기록은 비공개 구글폼에 쌓입니다. 아래 버튼으로 응답 요약(그래프)을 볼 수 있습니다. 로그인은 대표 계정으로 하세요.</p>
+    <a class="btn" href="https://docs.google.com/forms/d/1a6QYuZqk3hgqhO2fgRH4UyM32kJ4M5M_aj4C48qXJ1w/edit#responses" target="_blank" rel="noopener">응답 요약 열기</a>
+    <a class="btn line" href="https://docs.google.com/forms/d/1a6QYuZqk3hgqhO2fgRH4UyM32kJ4M5M_aj4C48qXJ1w/edit" target="_blank" rel="noopener">폼 편집(스프레드시트 연결)</a>
+    <p class="note">Google Forms 편집 화면 → <b>응답</b> 탭 → 오른쪽 위 <b>스프레드시트에 연결</b>을 누르면 시트에서 필터·정렬로 볼 수 있습니다.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>이 화면을 보는 법</h2>
+    <p class="note" style="margin-top:0">
+      ① <b>반복·초단기 이탈</b>: 같은 브라우저가 1시간에 광고 파라미터로 3회 이상 들어와 매번 5초 미만으로 나가면 <code>suspect_fraud_click</code>으로 기록됩니다.<br>
+      ② <b>무효클릭 신고</b>: 네이버는 광고주에게 IP 로그를 주지 않습니다. 네이버 클린센터 신고에는 <b>클릭일시·IP·키워드·광고URL</b>이 필요합니다.<br>
+      ③ <b>IP 노출제한</b>: 네이버 검색광고 → 도구 → 광고 노출 제한 관리(최대 600개, 뒤 3자리 와일드카드 가능).
+    </p>
+  </div>
+</div>
+
+<script src="/assets/ad-guard.js"></script>
+<script>
+(function () {
+  var g = window.SGXIGuard;
+  function $(id) { return document.getElementById(id); }
+  if (!g || !g.stats) { $("p1").textContent = "가드 스크립트를 불러오지 못했습니다. 새로고침해 주세요."; return; }
+  var s = g.stats();
+  $("k1").textContent = s.visits1h;
+  $("k2").textContent = s.visits24h;
+  $("k3").textContent = s.bounces1h;
+  $("k4").textContent = s.suspect ? "의심" : "정상";
+  if (s.bounces1h >= 3) $("k3box").className = "kpi warn";
+  if (s.suspect) $("k4box").className = "kpi warn";
+  var bits = [];
+  bits.push("세션 " + s.sid);
+  bits.push("현재 페이지 " + (s.isAd ? "광고 유입" : "일반 유입"));
+  if (s.suspect) bits.push("최근 의심 기록 " + new Date(s.suspectAt).toLocaleString("ko-KR"));
+  bits.push("이 화면 체류 " + s.player.dwell + "초 · 스크롤 " + s.player.scroll + "%");
+  $("p1").textContent = bits.join(" · ");
+
+  var tb = $("log");
+  if (s.log && s.log.length) {
+    tb.innerHTML = s.log.map(function (r) {
+      var cls = r.k === "suspect_fraud_click" || r.k === "tel_spam" || r.k === "form_block" ? " red" : (r.k === "lead" ? " ok" : "");
+      return "<tr><td class='num'>" + new Date(r.t).toLocaleTimeString("ko-KR") + "</td>" +
+        "<td><span class='pill" + cls + "'>" + r.k + "</span></td>" +
+        "<td class='num'>" + r.dw + "초</td><td class='num'>" + r.sc + "%</td>" +
+        "<td class='num'>" + r.f + "</td><td>" + (r.r || "-") + "</td></tr>";
+    }).join("");
+  }
+})();
+</script>
+</body>
+</html>

@@ -386,6 +386,17 @@
       }
       if (sending) return;
 
+      /* 같은 기기 중복 제출·폼 도배 차단 (실제 고객은 10분 뒤 다시 접수 가능) */
+      var g = (window.SGXIGuard && SGXIGuard.gate) ? SGXIGuard.gate(fPhone.value) : { ok: true };
+      if (!g.ok) {
+        var gm = $("#eGuard");
+        if (gm) {
+          gm.textContent = g.msg || "";
+          gm.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return;
+      }
+
       var dp = fDate.value.split("-"), tp = fTime.value.split(":");
       var payload = {
         name: fName.value.trim(),
@@ -405,6 +416,7 @@
       submitBtn.textContent = "접수 중…";
 
       sendReservation(payload).then(function () {
+        if (window.SGXIGuard && SGXIGuard.lead) SGXIGuard.lead(payload.phone);
         doneTitle.textContent = "방문예약이 접수되었습니다";
         doneSub.innerHTML = "담당자가 확인 후 순차적으로 연락드립니다.<br>급하신 경우 분양문의 <b class=\"num\">1800-8919</b>로 연락 주세요.";
         form.reset();

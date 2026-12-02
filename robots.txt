@@ -11,4 +11,9 @@ Allow: /
 User-agent: Daumoa
 Allow: /
 
+# 운영자용 광고 유입 감시 화면(/guard/)은 검색 비노출
+User-agent: *
+Disallow: /guard/
+Disallow: /guard
+
 Sitemap: https://sangokxi-hills.github.io/sitemap.xml

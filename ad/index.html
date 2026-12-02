@@ -883,6 +883,8 @@ h2{
             </span>
           </label>
 
+          <p class="err" id="eGuard" aria-live="polite"></p>
+
           <div class="bub-cta" role="note">
             <span class="b1">🔥 지금 방문예약 시 <b>사은품 증정</b></span>
             <span class="b2">캐리어 · 제주 항공권 <em>선착순</em></span>
@@ -1016,6 +1018,9 @@ h2{
   </div>
 </nav>
 </div>
+
+<!-- 광고 유입 감지·방어 (부정클릭·반복유입·폼 도배 방지) -->
+<script src="/assets/ad-guard.js"></script>
 
 <script>
 (function () {
@@ -1175,6 +1180,17 @@ h2{
       if (bad) bad.focus();
       return;
     }
+    /* 같은 기기 중복 제출·폼 도배 차단 (실제 고객은 10분 뒤 다시 접수 가능) */
+    var g = (window.SGXIGuard && SGXIGuard.gate) ? SGXIGuard.gate(fPhone.value) : { ok: true };
+    if (!g.ok) {
+      var gm = document.getElementById("eGuard");
+      if (gm) {
+        gm.textContent = g.msg || "";
+        gm.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+      return;
+    }
+
     sending = true;
     btn.setAttribute("aria-busy", "true");
     btn.textContent = "접수 중…";
@@ -1185,6 +1201,7 @@ h2{
       headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
       body: body()
     }).then(function () {
+      if (window.SGXIGuard && SGXIGuard.lead) SGXIGuard.lead(fPhone.value);
       form.hidden = true;
       done.hidden = false;
       done.scrollIntoView({ block: "center", behavior: "smooth" });
