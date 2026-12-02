@@ -44,6 +44,12 @@ var hpt_info={'_account':'UHPT-301854', '_server': 'a300'};
 - 키 확인·재발급: https://ads.naver.com > 도구 > SA API 사용 관리 (약관상 제3자 전달 금지)
 - 캠페인 `cmp-a001-01-000000011426200` (`파워링크_산곡역자이힐스_실속형`)의 추적 기능을 **자동 추적URL 파라미터(AUTO_TRACKING_MODE)**로 바꿔, 네이버가 착지 URL에 `n_media`·`n_query`·`n_keyword` 등을 붙이게 했다. 이 값이 있어야 스마트로그와 `ad-guard.js`가 광고 클릭을 키워드 단위로 구분한다.
 
+## 확인한 동작 (2026-12-02)
+
+- 라이브 `https://sangokxi-hills.github.io/`·`/ad/`에서 `smart_renew.js` 로드·초기화(`window.smart`) 확인, 대시보드 방문자·페이지뷰 집계됨.
+- 네이버 광고 파라미터(`n_media`·`n_query`·`n_keyword` 등)를 붙여 `/ad/`를 열어 본 결과, 부정클릭 분석 > 광고 클릭 IP에 IP·통신사(The Cloud Networks)·광고종류(네이버 파워링크 PC)·키워드·클릭시각이 그대로 기록됨 → 광고 클릭 단위 집계 정상.
+- 네이버 SA API는 CUSTOMER_ID `4588758`로 응답(200). 광고 계정번호 `2668623`은 API CUSTOMER_ID가 아니어서 403이 난다.
+
 ## 개인정보처리방침
 
 `/privacy/` 4항(위탁)에 주식회사 스퀘어스, 9항(자동 수집 정보)에 접속 IP·브라우저 정보·쿠키값과 보유기간(방문기록 3개월, 유입 통계 6개월)을 적었다. 수집 항목을 바꾸면 이 문서도 같이 고친다.
