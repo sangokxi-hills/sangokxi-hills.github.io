@@ -507,6 +507,48 @@ h2{
 .cbox li.is-main .tags b{background:rgba(198,162,104,.14);border-color:rgba(198,162,104,.42);color:var(--gold-pale)}
 .cnote{margin:0;padding:11px 17px 13px;background:var(--ivory-2);font-size:10.8px;line-height:1.62;color:var(--muted);word-break:keep-all}
 
+/* ---------------- 1-C. 진행 3단계 (신청 → 확정 연락 → 방문) ---------------- */
+.steps{padding:32px 0 34px;background:var(--ivory-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps .kicker{color:var(--gold-deep)}
+.steps h2{color:var(--ink)}
+.steps .lead{color:var(--muted)}
+.stepflow{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px 4px;margin:14px 0 0;
+}
+.stepflow span{
+  display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);
+  font-size:11px;font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;
+}
+.stepflow i{font-style:normal;font-size:11px;font-weight:700;color:#BEAF95}
+.stepbox{display:flex;flex-direction:column;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.stepbox li{
+  position:relative;padding:14px 15px 15px 46px;border-radius:14px;
+  background:#fff;border:1px solid var(--line);
+  box-shadow:0 8px 22px -24px rgba(18,32,47,.75);
+}
+.stepbox .st-no{
+  position:absolute;left:14px;top:14px;width:24px;height:24px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(155deg,#13395C,#071A2E);color:var(--gold-pale);
+  font-family:var(--serif);font-size:11.5px;font-weight:700;line-height:1;
+}
+.stepbox h3{font-size:14px;font-weight:800;line-height:1.35;letter-spacing:-.035em;color:var(--ink);word-break:keep-all}
+.stepbox .st-time{
+  display:inline-block;margin:4px 0 0;padding:2px 8px;border-radius:999px;
+  background:rgba(168,127,63,.11);border:1px solid rgba(168,127,63,.26);
+  font-size:10.4px;font-weight:800;letter-spacing:-.01em;color:var(--gold-deep);
+}
+.stepbox p{margin:6px 0 0;font-size:11.8px;line-height:1.62;color:var(--ink-mid);word-break:keep-all}
+.stepcta{
+  display:flex;align-items:center;justify-content:center;gap:7px;margin:12px 0 0;
+  min-height:48px;border-radius:13px;border:1px solid rgba(168,127,63,.42);
+  background:#fff;color:var(--gold-deep);
+  font-size:14px;font-weight:800;letter-spacing:-.03em;
+}
+.stepcta::after{content:"\2192";font-weight:700}
+.stepcta:active{transform:scale(.985)}
+
 /* ---------------- 모션 ---------------- */
 @media (prefers-reduced-motion:no-preference){
   .fade{opacity:0;transform:translateY(14px);animation:rise .62s var(--ease) forwards}
@@ -520,6 +562,43 @@ h2{
   .hero .body{padding-bottom:30px}
 }
 </style>
+
+<!-- 구조화 데이터(JSON-LD) : 화면에 표시된 사실만 기재합니다. 과장 수치·평점·후기 없음. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ApartmentComplex",
+      "@id": "https://sangokxi-hills.github.io/#complex",
+      "name": "산곡역 자이 힐스테이트 하늘채",
+      "alternateName": "산곡역 자이힐스테이트&하늘채",
+      "url": "https://sangokxi-hills.github.io/",
+      "image": "https://sangokxi-hills.github.io/og-image.jpg",
+      "telephone": "+82-1800-8919",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "산곡동 10번지 일원",
+        "addressLocality": "부평구",
+        "addressRegion": "인천광역시",
+        "addressCountry": "KR"
+      },
+      "numberOfAccommodationUnits": 2706,
+      "description": "인천광역시 부평구 산곡동 10번지 일원 산곡6 주택재개발정비사업 단지. 총 2,706세대(일반분양 1,289세대), 2029년 12월 입주 예정. 시공 GS건설·현대건설·코오롱글로벌."
+    },
+    {
+      "@type": "RealEstateAgent",
+      "@id": "https://sangokxi-hills.github.io/ad/#agent",
+      "name": "이루다 디벨롭먼트",
+      "url": "https://sangokxi-hills.github.io/ad/",
+      "telephone": "+82-1800-8919",
+      "founder": { "@type": "Person", "name": "손창현" },
+      "areaServed": { "@type": "AdministrativeArea", "name": "인천광역시 부평구" },
+      "description": "산곡역 자이 힐스테이트 하늘채 분양대행. 방문예약·주차등록 안내."
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -601,6 +680,40 @@ h2{
         </ul>
         <p class="cnote">※ 분양가·중도금·잔금 일정과 무상제공품목의 세부 사양은 청약홈 입주자모집공고와 견본주택 안내를 기준으로 확인하시기 바랍니다.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- 1-C. 진행 3단계 : 신청 → 확정 연락 → 방문·주차등록 -->
+  <section id="process" class="steps" aria-labelledby="steps-h">
+    <div class="wrap">
+      <p class="kicker">Process</p>
+      <h2 id="steps-h">신청부터 방문까지<br>세 단계면 끝납니다</h2>
+      <p class="lead">전화가 어려우셔도 괜찮습니다. 남겨주신 시간에 맞춰 담당자가 먼저 연락드리고, 주차등록까지 준비해 둡니다.</p>
+
+      <p class="stepflow"><span>30초 신청</span><i>&rarr;</i><span>5분 내 확정 연락</span><i>&rarr;</i><span>방문 &middot; 주차등록</span></p>
+
+      <ol class="stepbox">
+        <li>
+          <span class="st-no" aria-hidden="true">1</span>
+          <h3>방문예약 신청</h3>
+          <span class="st-time">30초</span>
+          <p>성함·연락처·방문 희망 날짜와 시간만 남기면 접수가 끝납니다.</p>
+        </li>
+        <li>
+          <span class="st-no" aria-hidden="true">2</span>
+          <h3>담당자 확정 연락</h3>
+          <span class="st-time">5분 이내</span>
+          <p>담당자가 확인해 문자로 방문 시간을 확정하고, 주차등록도 미리 준비합니다.</p>
+        </li>
+        <li>
+          <span class="st-no" aria-hidden="true">3</span>
+          <h3>견본주택 방문</h3>
+          <span class="st-time">예약 시간</span>
+          <p>7호선 산곡역 6번 출구 인근입니다. 주차등록이 끝난 상태로 도착하시면 됩니다.</p>
+        </li>
+      </ol>
+
+      <a class="stepcta" href="#reserve">방문예약 신청하기</a>
     </div>
   </section>
 
