@@ -562,6 +562,12 @@
       update();
     });
 
+    Array.prototype.forEach.call(document.querySelectorAll('#dateChips button'), function (b) {
+      b.addEventListener('click', function () {
+        setDate(chipDate(b.dataset.d));
+      });
+    });
+
     $('fTime').addEventListener('change', function (e) {
       state.time = e.target.value;
       update();
