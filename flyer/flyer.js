@@ -170,7 +170,7 @@
     ctx.fillStyle = goldGrad(ctx, 0, 0, W, 0); ctx.fillRect(0, 148, W, 3);
 
     /* --- 조감도 --- */
-    cover(ctx, IMG.hero, 0, 151, W, 606, 0.44);
+    cover(ctx, IMG.hero, 0, 151, W, 606, 0.66);
     var g1 = ctx.createLinearGradient(0, 640, 0, 757);
     g1.addColorStop(0, 'rgba(255,253,247,0)');
     g1.addColorStop(1, 'rgba(255,253,247,1)');
@@ -309,15 +309,15 @@
     ctx.fillStyle = goldGrad(ctx, 0, 0, W, 0); ctx.fillRect(0, 1540, W, 3);
 
     var phone = d.phone || '010-0000-0000';
-    ts(ctx, '상담문의', 620, 1594, { size: 22, weight: 700, color: '#94A6BE', align: 'center', ls: 4 });
-    ts(ctx, phone, 620, 1664, {
-      size: 72, weight: 800, color: goldGrad(ctx, 0, 1600, 0, 1664), align: 'center', maxW: 900, minSize: 34
+    ts(ctx, '상담문의', 620, 1590, { size: 22, weight: 700, color: '#94A6BE', align: 'center', ls: 4 });
+    ts(ctx, phone, 620, 1656, {
+      size: 70, weight: 800, color: goldGrad(ctx, 0, 1594, 0, 1656), align: 'center', maxW: 900, minSize: 34
     });
 
     var nm = (d.title || '팀장') + '  ' + (d.name || '홍길동');
-    ts(ctx, nm, 620, 1716, { size: 34, weight: 700, color: '#FFFFFF', align: 'center', maxW: 900, minSize: 22 });
+    ts(ctx, nm, 620, 1702, { size: 33, weight: 700, color: '#FFFFFF', align: 'center', maxW: 900, minSize: 22 });
 
-    ts(ctx, '견본주택 ' + D.addr + '   |   ' + D.makers, 620, 1748, { size: 19, weight: 600, color: '#7C8CA3', align: 'center', maxW: 1100, minSize: 13 });
+    ts(ctx, '견본주택 ' + D.addr + '   |   ' + D.makers, 620, 1738, { size: 18, weight: 600, color: '#7C8CA3', align: 'center', maxW: 1100, minSize: 13 });
   }
 
   /* =========================================================
@@ -358,10 +358,22 @@
     fillRR(ctx, ix + 640, iy + 226, 58, 50, 6, NAVY_DEEP);
 
     /* 5·6번 출구 */
-    fillRR(ctx, ix + 424, roadY - 74, 108, 38, 19, '#2E7D32');
-    ts(ctx, '5번출구', ix + 478, roadY - 48, { size: 20, weight: 700, color: '#FFFFFF', align: 'center' });
-    fillRR(ctx, ix + 544, roadY - 74, 108, 38, 19, '#2E7D32');
-    ts(ctx, '6번출구', ix + 598, roadY - 48, { size: 20, weight: 700, color: '#FFFFFF', align: 'center' });
+    fillRR(ctx, ix + 424, roadY - 88, 108, 38, 19, '#2E7D32');
+    ts(ctx, '5번출구', ix + 478, roadY - 62, { size: 20, weight: 700, color: '#FFFFFF', align: 'center' });
+    fillRR(ctx, ix + 544, roadY - 88, 108, 38, 19, '#2E7D32');
+    ts(ctx, '6번출구', ix + 598, roadY - 62, { size: 20, weight: 700, color: '#FFFFFF', align: 'center' });
+
+    /* 길주로 */
+    ts(ctx, '길주로', ix + 246, roadY - 22, { size: 26, weight: 700, color: NAVY_DEEP });
+
+    /* 7호선 산곡역 6번출구 바로 앞 */
+    var gx = ix + iw * 0.685 + 20, gw = iw * 0.315 - 32;
+    fillRR(ctx, gx, iy + 26, gw, 212, 18, '#1F7A33');
+    ctx.beginPath(); ctx.arc(gx + 46, iy + 74, 23, 0, 7); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    ts(ctx, '7', gx + 46, iy + 83, { size: 26, weight: 800, color: '#1F7A33', align: 'center' });
+    ts(ctx, '호선 산곡역', gx + 80, iy + 82, { size: 24, weight: 700, color: '#FFFFFF' });
+    ts(ctx, '6번출구', gx + 32, iy + 158, { size: 54, weight: 800, color: '#F5E85C' });
+    ts(ctx, '바로 앞', gx + 32, iy + 220, { size: 54, weight: 800, color: '#FFFFFF' });
 
     /* 산곡역 */
     var cx = ix + 740, cy = roadY;
@@ -420,7 +432,7 @@
     ts(ctx, D.addr, 436, 956, { size: 27, weight: 600, color: '#FFFFFF' });
 
     /* --- 사은품 --- */
-    fillRR(ctx, 40, 1004, 1160, 300, 16, '#FDFBF5');
+    fillRR(ctx, 40, 1004, 1160, 300, 16, '#FEFEFD');
     strokeRR(ctx, 40, 1004, 1160, 300, 16, GOLD, 2.5);
     contain(ctx, IMG.gift, 56, 1014, 430, 280);
 
@@ -455,7 +467,7 @@
     ts(ctx, '현장주소', 80, 1676, { size: 23, weight: 700, color: '#93A5BE' });
     ts(ctx, D.addr2, 232, 1676, { size: 25, weight: 600, color: '#DCE5F0' });
 
-    ts(ctx, D.makers, 620, 1706, { size: 24, weight: 600, color: '#7E93AE', align: 'center' });
+    ts(ctx, D.makers, 620, 1700, { size: 24, weight: 600, color: '#7E93AE', align: 'center' });
   }
 
   /* ---------------- 도안 목록 ---------------- */
