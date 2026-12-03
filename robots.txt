@@ -4,6 +4,7 @@
 User-agent: *
 Allow: /
 Disallow: /guard/
+Disallow: /flyer/
 
 # 네이버·다음 검색 로봇도 동일하게 전체 허용
 User-agent: Yeti

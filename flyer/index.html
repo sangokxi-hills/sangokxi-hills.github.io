@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0B2340">
+<title>산곡역 자이 힐스테이트 하늘채 · 팀 전단지·명함 만들기</title>
+<link rel="stylesheet" href="flyer.css">
+</head>
+<body>
+
+<header class="app-head">
+  <div class="brand">XI · HILLSTATE · 하늘채</div>
+  <h1>산곡역 자이 힐스테이트 하늘채<span>팀 전단지 · 명함 만들기</span></h1>
+  <p class="sub">직함 · 이름 · 번호만 넣으면 바로 완성<br>인쇄는 A4 · A3 PDF로 뽑으세요</p>
+</header>
+
+<div class="wrap">
+
+  <section class="card">
+    <h2><span class="num">1</span>디자인 선택</h2>
+    <div class="designs" id="designs"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>내 정보 입력</h2>
+
+    <div class="field">
+      <span class="lb">직함</span>
+      <select id="fTitle">
+        <option value="이사">이사</option>
+        <option value="실장">실장</option>
+        <option value="부장">부장</option>
+        <option value="팀장" selected>팀장</option>
+        <option value="과장">과장</option>
+        <option value="대리">대리</option>
+        <option value="매니저">매니저</option>
+        <option value="본부장">본부장</option>
+        <option value="센터장">센터장</option>
+        <option value="대표">대표</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <span class="lb">이름</span>
+      <input type="text" id="fName" placeholder="예) 홍길동" maxlength="10" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <span class="lb">번호 종류</span>
+      <div class="seg" id="fKind">
+        <button type="button" data-kind="mobile" class="on">휴대폰</button>
+        <button type="button" data-kind="rep">대표번호</button>
+        <button type="button" data-kind="local">지역번호</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="lb">연락처 <i>숫자만 입력하면 하이픈이 자동으로 들어갑니다</i></span>
+      <input type="text" id="fPhone" placeholder="010-0000-0000" inputmode="numeric" maxlength="15" autocomplete="off">
+      <p class="hint" id="phoneHint">번호 길이에 맞춰 글자 크기가 자동으로 조정됩니다.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>저장 · 인쇄</h2>
+    <div class="btns">
+      <button class="btn primary" id="btnPng"><span class="ico">🖼</span>이미지 저장 (PNG)</button>
+      <button class="btn" id="btnJpg"><span class="ico">📷</span>이미지 저장 (JPG)</button>
+      <button class="btn dark" id="btnA4"><span class="ico">📄</span>A4 인쇄용 PDF</button>
+      <button class="btn dark" id="btnA3"><span class="ico">📄</span>A3 인쇄용 PDF</button>
+    </div>
+    <div class="note">
+      <b>입력한 정보는 저장되지 않습니다.</b> 내 폰 안에서만 전단지가 만들어집니다.<br>
+      번호 길이에 맞춰 글자 크기가 자동으로 조정됩니다.<br>
+      카톡에서 저장이 안 되면, 또는 이미지를 <b>길게 눌러 ‘저장’</b>하세요.<br>
+      인쇄소에는 <b>A4 · A3 PDF</b>를 그대로 전달하세요.
+    </div>
+  </section>
+
+  <section class="card preview-card">
+    <h2>미리보기<span class="tag" id="pvTag">1번 · 에메랄드 그린</span></h2>
+    <canvas id="preview"></canvas>
+    <p class="pv-hint">입력하는 대로 위 미리보기가 바로 바뀝니다.</p>
+  </section>
+
+  <p class="foot">
+    산곡역 자이 힐스테이트 하늘채 · 팀 내부용 제작 도구<br>
+    견본주택 인천광역시 부평구 산곡동 43-2 · GS건설 · 현대건설 · 코오롱글로벌
+  </p>
+</div>
+
+<div id="printArea"></div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <h3 id="modalTitle">이미지가 완성됐어요</h3>
+    <p class="guide" id="modalGuide">
+      카톡에서 저장이 안 되면, 아래 이미지를 <b>길게 눌러 ‘저장’</b>하세요.
+    </p>
+    <div class="modal-img"><img id="modalImg" alt="전단지 완성본"></div>
+    <div class="modal-btns">
+      <a class="btn primary" id="modalDl" download>다운로드</a>
+      <button class="btn" id="modalClose" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="busy" id="busy" hidden><div><span class="spin"></span><span id="busyText">만드는 중…</span></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="flyer.js"></script>
+</body>
+</html>
