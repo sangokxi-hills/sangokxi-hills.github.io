@@ -178,8 +178,8 @@
 
     var saved = null;
     try { saved = localStorage.getItem('sangok.sms.staff'); } catch (e) { }
-    if (saved !== null && (saved === 'custom' || STAFF[+saved])) {
-      state.staffIdx = saved === 'custom' ? 'custom' : +saved;
+    if (saved !== null && saved !== 'custom' && STAFF[+saved]) {
+      state.staffIdx = +saved;
     }
     sel.value = String(state.staffIdx);
     syncCustomBox();
@@ -262,7 +262,7 @@
     var hint = $('blkHint');
     if (blocked) {
       hint.className = 'hint warn';
-      hint.innerHTML = '<b>' + needMore.join(' · ') + '</b>을 채우면 복사·전송 버튼이 열립니다. → 위 칸을 확인해 주세요.';
+      hint.innerHTML = '빈 칸을 채워 주세요 — <b>' + needMore.join(' · ') + '</b>';
     } else if (!digits(info.tel)) {
       hint.className = 'hint';
       hint.innerHTML = '고객 연락처를 넣으면 <b>문자 앱에 수신번호까지</b> 자동으로 채워집니다.';
