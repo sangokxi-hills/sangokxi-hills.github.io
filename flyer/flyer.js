@@ -310,15 +310,15 @@
     ctx.fillStyle = goldGrad(ctx, 0, 0, W, 0); ctx.fillRect(0, 1540, W, 3);
 
     var phone = d.phone || '010-0000-0000';
-    ts(ctx, '상담문의', 620, 1590, { size: 22, weight: 700, color: '#94A6BE', align: 'center', ls: 4 });
-    ts(ctx, phone, 620, 1656, {
-      size: 70, weight: 800, color: goldGrad(ctx, 0, 1594, 0, 1656), align: 'center', maxW: 900, minSize: 34
+    ts(ctx, '상담문의', 620, 1584, { size: 22, weight: 700, color: '#94A6BE', align: 'center', ls: 4 });
+    ts(ctx, phone, 620, 1648, {
+      size: 70, weight: 800, color: goldGrad(ctx, 0, 1588, 0, 1648), align: 'center', maxW: 900, minSize: 34
     });
 
     var nm = (d.title || '팀장') + '  ' + (d.name || '홍길동');
-    ts(ctx, nm, 620, 1702, { size: 33, weight: 700, color: '#FFFFFF', align: 'center', maxW: 900, minSize: 22 });
+    ts(ctx, nm, 620, 1694, { size: 33, weight: 700, color: '#FFFFFF', align: 'center', maxW: 900, minSize: 22 });
 
-    ts(ctx, '견본주택 ' + D.addr + '   |   ' + D.makers, 620, 1738, { size: 18, weight: 600, color: '#7C8CA3', align: 'center', maxW: 1100, minSize: 13 });
+    ts(ctx, '견본주택 ' + D.addr + '   |   ' + D.makers, 620, 1730, { size: 18, weight: 600, color: '#7C8CA3', align: 'center', maxW: 1100, minSize: 13 });
   }
 
   /* =========================================================
@@ -468,7 +468,7 @@
     ts(ctx, '현장주소', 80, 1676, { size: 23, weight: 700, color: '#93A5BE' });
     ts(ctx, D.addr2, 232, 1676, { size: 25, weight: 600, color: '#DCE5F0' });
 
-    ts(ctx, D.makers, 620, 1700, { size: 24, weight: 600, color: '#7E93AE', align: 'center' });
+    ts(ctx, D.makers, 620, 1698, { size: 23, weight: 600, color: '#7E93AE', align: 'center' });
   }
 
   /* ---------------- 도안 목록 ---------------- */
