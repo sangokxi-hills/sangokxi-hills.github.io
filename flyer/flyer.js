@@ -109,9 +109,9 @@
   function fillRR(ctx, x, y, w, h, r, fill) { rrPath(ctx, x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); }
   function strokeRR(ctx, x, y, w, h, r, color, lw) { rrPath(ctx, x, y, w, h, r); ctx.strokeStyle = color; ctx.lineWidth = lw || 2; ctx.stroke(); }
 
-  function cover(ctx, img, x, y, w, h, fy) {
+  function cover(ctx, img, x, y, w, h, fy, zoom) {
     if (!img) return;
-    var s = Math.max(w / img.width, h / img.height);
+    var s = Math.max(w / img.width, h / img.height) * (zoom || 1);
     var dw = img.width * s, dh = img.height * s;
     ctx.save();
     ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
@@ -163,6 +163,7 @@
 
     /* --- 헤더 --- */
     ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, 150);
+    ctx.fillStyle = '#0E5A38'; ctx.fillRect(0, 0, W, 10);
     ts(ctx, D.brand, 64, 66, { size: 23, weight: 700, color: '#A8842F', ls: 2.4 });
     ts(ctx, D.name, 64, 124, { size: 57, weight: 800, color: NAVY, maxW: 880, minSize: 40 });
     ts(ctx, D.scale.replace(' (일반분양 1,289세대)', ''), 1176, 62, { size: 21, weight: 600, color: '#7C8798', align: 'right' });
@@ -170,7 +171,7 @@
     ctx.fillStyle = goldGrad(ctx, 0, 0, W, 0); ctx.fillRect(0, 148, W, 3);
 
     /* --- 조감도 --- */
-    cover(ctx, IMG.hero, 0, 151, W, 606, 0.66);
+    cover(ctx, IMG.hero, 0, 151, W, 606, 0.72, 1.32);
     var g1 = ctx.createLinearGradient(0, 640, 0, 757);
     g1.addColorStop(0, 'rgba(255,253,247,0)');
     g1.addColorStop(1, 'rgba(255,253,247,1)');
@@ -333,7 +334,7 @@
     ctx.save();
     ctx.translate(ix + 136, iy + ih * 0.30);
     ctx.rotate(-Math.PI / 2);
-    ts(ctx, '마장로', 0, 0, { size: 26, weight: 700, color: '#2C6E9B', align: 'center' });
+    ts(ctx, '마장로', 0, 0, { size: 26, weight: 700, color: '#2C6E9B', align: 'center', ls: 3 });
     ctx.restore();
 
     /* 길주로 */
