@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B2340">
 <title>산곡역 자이힐스 · 예약·홍보 문자 자동 생성</title>
 <meta name="description" content="팀 내부용 문자 자동 생성기">
-<link rel="stylesheet" href="sms.css?v=6">
+<link rel="stylesheet" href="sms.css?v=7">
 </head>
 <body>
 
@@ -57,6 +57,13 @@
       <label class="field"><span class="lb">예약 시간</span>
         <select id="fTime"></select>
       </label>
+    </div>
+
+    <div class="chips" id="dateChips">
+      <button type="button" data-d="today">오늘</button>
+      <button type="button" data-d="tomorrow">내일</button>
+      <button type="button" data-d="sat">토요일</button>
+      <button type="button" data-d="sun">일요일</button>
     </div>
 
     <p class="hint" id="dateHint">날짜를 고르면 <b>요일까지</b> 자동으로 들어갑니다.</p>
@@ -117,6 +124,6 @@
 
 <div id="toast" class="toast"></div>
 
-<script src="sms.js?v=6"></script>
+<script src="sms.js?v=7"></script>
 </body>
 </html>

@@ -113,6 +113,20 @@ input::placeholder{color:#A9B4C2;font-weight:600}
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* quick date chips */
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.chips button{
+  border:1.5px solid #D7DFEA;background:#fff;color:#3A4A60;border-radius:99px;
+  padding:7px 12px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;min-height:34px;
+}
+.chips button:active{background:#F1F5FA}
+.chips button.on{border-color:var(--gold);background:var(--cream-2);color:#8A6B2B}
+
+@media (max-width:430px){
+  .two{grid-template-columns:1fr}
+  .two .field{margin-bottom:11px}
+}
+
 @media (max-width:360px){
   .app-head h1 span{font-size:22px}
   .tab{font-size:12px}

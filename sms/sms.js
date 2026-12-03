@@ -224,6 +224,28 @@
     return !isNaN(new Date(v + 'T00:00:00').getTime());
   }
 
+  function setDate(iso) {
+    state.date = iso || '';
+    $('fDate').value = state.date;
+    update();
+  }
+
+  function isoOf(d) {
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
+  function chipDate(kind) {
+    var d = new Date();
+    if (kind === 'tomorrow') d.setDate(d.getDate() + 1);
+    else if (kind === 'sat' || kind === 'sun') {
+      var target = kind === 'sat' ? 6 : 0;
+      var diff = (target - d.getDay() + 7) % 7;
+      d.setDate(d.getDate() + diff);
+    }
+    return isoOf(d);
+  }
+
   function todayISO() {
     var d = new Date();
     var p = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -282,6 +304,12 @@
     $('dateHint').innerHTML = info.date
       ? '📅 <b>' + ymdText(info.date) + ' (' + wdText(info.date) + ') ' + timeText(state.time) + '</b>'
       : '날짜를 고르면 <b>요일까지</b> 자동으로 들어갑니다.';
+
+    // 날짜 빠른 선택 상태
+    Array.prototype.forEach.call(document.querySelectorAll('#dateChips button'), function (b) {
+      if (chipDate(b.dataset.d) === info.date) b.classList.add('on');
+      else b.classList.remove('on');
+    });
 
     // 당일 예방 보고
     $('reportBox').textContent = reportText(s, info);
