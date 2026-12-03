@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0B2340">
+<title>산곡역 자이힐스 · 예약·홍보 문자 자동 생성</title>
+<meta name="description" content="팀 내부용 문자 자동 생성기">
+<link rel="stylesheet" href="sms.css?v=3">
+</head>
+<body>
+
+<header class="app-head">
+  <div class="brand">XI · HILLSTATE · 하늘채 &nbsp;|&nbsp; 1총괄 1본부 1팀</div>
+  <h1>예약 · 홍보 문자<span>자동 생성기</span></h1>
+  <p class="sub">담당자 · 고객명 · 예약일시만 넣으면<br>문자 2종과 방문예약증 명함이 바로 완성됩니다</p>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. 담당자 -->
+  <section class="card">
+    <h2><span class="num">1</span>담당자</h2>
+    <div class="field">
+      <span class="lb">누구 이름으로 보낼까요?</span>
+      <select id="fStaff"></select>
+    </div>
+
+    <div id="customBox" class="custom" hidden>
+      <div class="row3">
+        <label class="field"><span class="lb">직함</span><input type="text" id="cTitle" placeholder="실장" maxlength="6" autocomplete="off"></label>
+        <label class="field"><span class="lb">이름</span><input type="text" id="cName" placeholder="홍길동" maxlength="6" autocomplete="off"></label>
+      </div>
+      <label class="field" style="margin-bottom:0"><span class="lb">연락처</span><input type="tel" id="cPhone" inputmode="numeric" placeholder="010-0000-0000" autocomplete="off"></label>
+    </div>
+
+    <p class="hint">선택한 담당자의 <b>이름·직함·번호</b>로 문자와 명함이 만들어집니다.</p>
+  </section>
+
+  <!-- 2. 고객 / 예약 -->
+  <section class="card">
+    <h2><span class="num">2</span>고객 · 예약 정보</h2>
+
+    <label class="field"><span class="lb">고객명</span>
+      <input type="text" id="fCust" placeholder="예) 전은지" maxlength="12" autocomplete="off">
+    </label>
+
+    <label class="field"><span class="lb">고객 연락처 <i>숫자만 입력해도 하이픈 자동</i></span>
+      <input type="tel" id="fCustTel" inputmode="numeric" placeholder="010-1234-5678" autocomplete="off">
+    </label>
+
+    <div class="two">
+      <label class="field"><span class="lb">예약 날짜</span>
+        <input type="date" id="fDate">
+      </label>
+      <label class="field"><span class="lb">예약 시간</span>
+        <select id="fTime"></select>
+      </label>
+    </div>
+
+    <p class="hint" id="dateHint">날짜를 고르면 <b>요일까지</b> 자동으로 들어갑니다.</p>
+  </section>
+
+  <!-- 3. 문자 -->
+  <section class="card">
+    <h2><span class="num">3</span>문자 내용</h2>
+
+    <div class="tabs">
+      <button type="button" class="tab on" data-tab="promo">① 분양 홍보 문자</button>
+      <button type="button" class="tab" data-tab="resv">② 예약 확정 안내</button>
+    </div>
+
+    <pre id="outBox" class="out"></pre>
+
+    <div class="meta">
+      <span id="byteInfo">0byte</span>
+      <span class="type" id="typeInfo">SMS</span>
+    </div>
+
+    <div class="btns">
+      <button type="button" class="btn navy" id="btnCopy">📋 내용 복사</button>
+      <button type="button" class="btn gold" id="btnSms">📱 문자 앱 열기</button>
+    </div>
+
+    <p class="hint" id="blkHint"></p>
+  </section>
+
+  <!-- 4. 명함 -->
+  <section class="card">
+    <h2><span class="num">4</span>방문예약증 명함<span class="tag">담당자 자동 반영</span></h2>
+    <div class="card-prev"><canvas id="cv" width="1024" height="1536"></canvas></div>
+    <div class="btns">
+      <button type="button" class="btn navy" id="btnCard">🖼️ 명함 이미지 저장</button>
+      <button type="button" class="btn ghost" id="btnCardOpen">크게 보기</button>
+    </div>
+    <p class="hint">문자 앱에서 <b>사진 첨부</b>로 이 명함을 붙여 보내세요. 저장이 안 되면 <b>크게 보기</b> 후 이미지를 길게 눌러 저장하시면 됩니다.</p>
+  </section>
+
+  <!-- 5. 당일 예방 보고 -->
+  <section class="card">
+    <h2><span class="num">5</span>당일 예방 보고<span class="tag">카톡방 양식</span></h2>
+    <pre id="reportBox" class="out small"></pre>
+    <div class="btns">
+      <button type="button" class="btn ghost" id="btnReport" style="flex:1">📋 문구 복사</button>
+    </div>
+    <p class="hint">팀 카톡방에 붙여 넣으면 <b>1총괄 1본부 1팀</b> 양식 그대로 정리됩니다.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  산곡역 자이 힐스테이트 하늘채 · 1총괄 1본부 1팀 내부용<br>
+  <b>문자 발송은 열린 문자 앱에서 한 번 더 확인하고 보내 주세요.</b><br>
+  GS건설 · 현대건설 · 코오롱글로벌
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="sms.js?v=3"></script>
+</body>
+</html>
