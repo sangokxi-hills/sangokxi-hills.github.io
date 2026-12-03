@@ -217,6 +217,13 @@
     sel.value = state.time;
   }
 
+  function validDate(v) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v || '')) return false;
+    var y = parseInt(v.slice(0, 4), 10);
+    if (y < 2000 || y > 2100) return false;
+    return !isNaN(new Date(v + 'T00:00:00').getTime());
+  }
+
   function todayISO() {
     var d = new Date();
     var p = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -230,7 +237,7 @@
 
   function update() {
     var s = currentStaff();
-    var info = { cust: state.cust.trim(), tel: state.tel, date: state.date, time: state.time };
+    var info = { cust: state.cust.trim(), tel: state.tel, date: validDate(state.date) ? state.date : '', time: state.time };
 
     var promo = promoText(s);
     var resv = resvText(s, info);
@@ -272,8 +279,8 @@
     }
 
     // 예약 일시 미리보기
-    $('dateHint').innerHTML = state.date
-      ? '📅 <b>' + ymdText(state.date) + ' (' + wdText(state.date) + ') ' + timeText(state.time) + '</b>'
+    $('dateHint').innerHTML = info.date
+      ? '📅 <b>' + ymdText(info.date) + ' (' + wdText(info.date) + ') ' + timeText(state.time) + '</b>'
       : '날짜를 고르면 <b>요일까지</b> 자동으로 들어갑니다.';
 
     // 당일 예방 보고
