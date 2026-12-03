@@ -33,6 +33,11 @@
   /* ============================================================
      문자 원문
      ============================================================ */
+  function sName(s) { return (s.n || '').trim() || '○○○'; }
+  function sTitle(s) { return (s.t || '').trim(); }
+  function sLabel(s) { return (sName(s) + ' ' + sTitle(s)).trim(); }
+  function sPhone(s) { return (s.p || '').trim() || '010-0000-0000'; }
+
   function promoText(s) {
     return [
       '🔷 산곡역 자이 힐스테이트 하늘채 🔷',
@@ -63,7 +68,7 @@
       '전용 50·59·75·84㎡ 9개 타입 / 20개동 최고 33층',
       '2029년 12월 입주 예정',
       '',
-      '▶ 방문예약 ' + s.n + ' ' + s.t + ' ' + s.p,
+      '▶ 방문예약 ' + sLabel(s) + ' ' + sPhone(s),
       '',
       '방문예약 후 견본주택에 오시면 사은품 증정',
       '견본주택 인천시 부평구 산곡동 43-2',
@@ -83,14 +88,14 @@
       '',
       '안녕하세요, 🙂  ' + who,
       '산곡역 자이 힐스테이트 하늘채',
-      '담당 ' + s.n + ' ' + s.t + '입니다.',
+      '담당 ' + sLabel(s) + '입니다.',
       '고객님의 소중한 시간 내어 방문 예약해주셔서 진심으로 감사합니다.',
       '---',
       '✅️『모델하우스 예약 일시』',
       '',
       '🔹 예약 일시 : ' + dt,
-      '🔹 담당자 : ' + s.n + ' ' + s.t,
-      '🔹 연락처 : ' + s.p,
+      '🔹 담당자 : ' + sLabel(s),
+      '🔹 연락처 : ' + sPhone(s),
       '---',
       '✅️『예약 유의사항』',
       '',
@@ -115,7 +120,7 @@
     var t = info.time ? info.time.split(':') : ['', ''];
     return [
       '1총괄 1본부 1팀',
-      s.n + ' ' + s.t,
+      sLabel(s),
       info.cust || '(고객명)',
       tel6,
       '방문 날짜 및 시간: ' + (d ? (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' : '') + (t[0] ? parseInt(t[0], 10) + '시' : '')
@@ -183,9 +188,9 @@
   function currentStaff() {
     if (state.staffIdx === 'custom') {
       return {
-        t: (state.custom.t || '').trim() || '담당',
-        n: (state.custom.n || '').trim() || '담당자',
-        p: (state.custom.p || '').trim() || ''
+        t: (state.custom.t || '').trim(),
+        n: (state.custom.n || '').trim(),
+        p: (state.custom.p || '').trim()
       };
     }
     return STAFF[state.staffIdx] || STAFF[DEFAULT_STAFF];
@@ -232,7 +237,10 @@
     var text = state.tab === 'promo' ? promo : resv;
 
     var needMore = [];
-    if (!s.p) needMore.push('담당자 연락처');
+    if (state.staffIdx === 'custom') {
+      if (!s.n) needMore.push('이름');
+      if (!s.p) needMore.push('연락처');
+    }
     if (state.tab === 'resv') {
       if (!info.cust) needMore.push('고객명');
       if (!info.date) needMore.push('예약 날짜');
@@ -254,7 +262,7 @@
     var hint = $('blkHint');
     if (blocked) {
       hint.className = 'hint warn';
-      hint.innerHTML = needMore.join(' · ') + '을(를) 입력하면 복사·전송 버튼이 열립니다.';
+      hint.innerHTML = '<b>' + needMore.join(' · ') + '</b>을 채우면 복사·전송 버튼이 열립니다. → 위 칸을 확인해 주세요.';
     } else if (!digits(info.tel)) {
       hint.className = 'hint';
       hint.innerHTML = '고객 연락처를 넣으면 <b>문자 앱에 수신번호까지</b> 자동으로 채워집니다.';
@@ -387,10 +395,10 @@
     ctx.fillRect(40, 1112, 944, 146);
 
     // 2) 직함
-    drawSpaced(ctx, s.t || '담당', 70, 1160, 32, '700', '#FFFFFF', 2);
+    if (sTitle(s)) drawSpaced(ctx, sTitle(s), 70, 1160, 32, '700', '#FFFFFF', 2);
 
     // 3) 이름 (폭 274px 안에 맞추기)
-    var size = 88, nm = s.n || '담당자';
+    var size = 88, nm = sName(s);
     while (size > 40 && measureSpaced(ctx, nm, size, 8) > 274) size -= 2;
     drawSpaced(ctx, nm, 66, 1244, size, '800', '#FFFFFF', 8);
 
@@ -402,7 +410,7 @@
     drawSpaced(ctx, 'Mobile', 400, 1216, 44, '600', '#FFFFFF', 0);
 
     // 6) 연락처 (405px 안으로 가로 압축)
-    var phone = s.p || '';
+    var phone = (s.p || '').trim();
     if (phone) {
       ctx.save();
       ctx.font = '800 92px Pretendard, "Malgun Gothic", sans-serif';
@@ -479,7 +487,10 @@
     $('fStaff').addEventListener('change', function (e) {
       var v = e.target.value;
       state.staffIdx = v === 'custom' ? 'custom' : parseInt(v, 10);
-      try { localStorage.setItem('sangok.sms.staff', v); } catch (err) { }
+      try {
+        if (v === 'custom') localStorage.removeItem('sangok.sms.staff');
+        else localStorage.setItem('sangok.sms.staff', v);
+      } catch (err) { }
       syncCustomBox();
       update();
     });
