@@ -291,9 +291,83 @@
         name: "entry.1323426107",
         phone: "entry.1738718895",
         when: "entry.1263458129",
-        agree: "entry.78958199"
+        agree: "entry.78958199",
+        /* 구글폼 [선택] 단문항 '유입경로(자동)' — UTM/Referrer로 판별한 값을 함께 기록 */
+        utm: "entry.116777553"
       }
     };
+
+    /* ── 유입경로(UTM·Referrer) 자동 판별 ────────────────────────
+       분양스타 벤치마킹: 광고 최종 URL의 utm_source를 우선 쓰고, 없으면
+       document.referrer로 채널을 추정해 네이버/구글/인스타그램/당근/QR/언론사/
+       직접(링크) 등으로 분류합니다. 결과는 30일간 localStorage에 보관되어
+       페이지를 옮겨 다녀도 같은 값이 구글폼 '유입경로(자동)' 문항으로 전달됩니다.
+       값은 영문·숫자·한글·일부 기호만 남깁니다(주입 방지). */
+    var SRC = (function () {
+      var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "c"];
+      var STORE = "sgxi_src_v1";
+      function clean(v) {
+        return String(v || "").trim().slice(0, 48).replace(/[^0-9A-Za-z\uAC00-\uD7A3._\-]/g, "");
+      }
+      var utm = {};
+      try {
+        var q = new URLSearchParams(location.search);
+        UTM_KEYS.forEach(function (k) {
+          var v = clean(q.get(k));
+          if (v) utm[k] = v;
+        });
+      } catch (e) { utm = {}; }
+
+      var stored = null;
+      try { stored = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e2) { stored = null; }
+      if (stored && (!stored.t || (Date.now() - stored.t) > 30 * 864e5)) stored = null;
+
+      var LABEL = {
+        naver: "네이버", google: "구글", instagram: "인스타그램", ig: "인스타그램",
+        fb: "인스타그램", facebook: "인스타그램", meta: "인스타그램",
+        daangn: "당근", karrot: "당근", kakao: "카카오톡", kakaotalk: "카카오톡",
+        qr: "QR", offline: "QR", youtube: "유튜브", yt: "유튜브",
+        blog: "블로그", press: "언론사", news: "언론사", sms: "문자", mms: "문자"
+      };
+      function fromSource(s) {
+        var k = String(s || "").toLowerCase();
+        return LABEL[k] || clean(s);
+      }
+      function fromRef(r) {
+        if (!r) return "";
+        var h = "";
+        try { h = new URL(r).hostname.replace(/^www\./, ""); } catch (e) { return ""; }
+        if (/(^|\.)naver\.com$|naver\.me$/.test(h)) return h.indexOf("blog.") === 0 ? "네이버블로그" : "네이버";
+        if (/(^|\.)google\./.test(h)) return "구글";
+        if (/(^|\.)instagram\.com$|(^|\.)facebook\.com$|fb\.me$/.test(h)) return "인스타그램";
+        if (/(^|\.)daangn\.com$|karrotmarket\.com$/.test(h)) return "당근";
+        if (/(^|\.)kakao\.com$/.test(h)) return "카카오톡";
+        if (/(^|\.)youtube\.com$|youtu\.be$/.test(h)) return "유튜브";
+        if (/(^|\.)tistory\.com$/.test(h)) return "블로그";
+        if (/(^|\.)daum\.net$|(^|\.)nate\.com$/.test(h)) return "다음";
+        return h.slice(0, 24);
+      }
+
+      var label = "", detail = "";
+      if (utm.utm_source) {
+        label = fromSource(utm.utm_source);
+        var bits = [];
+          ["utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) { if (utm[k]) bits.push(utm[k]); });
+        detail = bits.join("·");
+      } else if (stored && stored.label) {
+        label = stored.label;
+        detail = stored.detail || "";
+      } else {
+        label = fromRef(document.referrer) || "직접(링크)";
+      }
+      var value = (label + (detail ? "·" + detail : "")).slice(0, 40);
+      try {
+        if (utm.utm_source || !stored) {
+          localStorage.setItem(STORE, JSON.stringify({ label: label, detail: detail, utm: utm, t: Date.now() }));
+        }
+      } catch (e3) {}
+      return { value: value, label: label, utm: utm };
+    })();
 
     function formBody(p) {
       var parts = [];
@@ -306,6 +380,7 @@
       add(GF.entry.when + "_hour", p.hour);
       add(GF.entry.when + "_minute", p.minute);
       add(GF.entry.agree, "동의합니다");
+      if (GF.entry.utm && SRC.value) add(GF.entry.utm, SRC.value);
       add("fvv", "1");
       add("pageHistory", "0");
       return parts.join("&");
