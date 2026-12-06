@@ -7,13 +7,14 @@
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
 
   /* ------------------------------------------------------------------
      scroll lock (any overlay open -> body locked)
   ------------------------------------------------------------------ */
-  var welcome = $("#welcome"), done = $("#done"), lightbox = $("#lightbox"), drawer = $("#drawer");
+  var done = $("#done"), lightbox = $("#lightbox"), drawer = $("#drawer");
   function updateLock() {
-    var open = [welcome, done, lightbox].some(function (el) { return el && el.classList.contains("open"); }) ||
+    var open = [done, lightbox].some(function (el) { return el && el.classList.contains("open"); }) ||
                (drawer && drawer.classList.contains("open"));
     document.body.style.overflow = open ? "hidden" : "";
   }
@@ -142,8 +143,7 @@
     requestAnimationFrame(function () {
       el.classList.add("open");
       updateLock();
-      var first = el === welcome ? $(".pop-card[role=dialog]", el)
-                : el === done ? $("[data-done-close]", el)
+      var first = el === done ? $("[data-done-close]", el)
                 : $("[data-lb-close]", el);
       var fine = !window.matchMedia || !window.matchMedia("(pointer: coarse)").matches;
       if (first && fine) window.setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (e) {} }, 120);
@@ -157,56 +157,6 @@
     if (lastFocus && typeof lastFocus.focus === "function") {
       try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
     }
-  }
-
-  /* ------------------------------------------------------------------
-     welcome popup (once per visit / hidden for today)
-  ------------------------------------------------------------------ */
-  var HIDE_KEY = "sxh_popup_hide_date";
-  var SEEN_KEY = "sxh_popup_shown";
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function dateKey() {
-    var d = new Date();
-    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
-  }
-  function store(kind, key, val) {
-    try { (kind === "local" ? window.localStorage : window.sessionStorage)[key === null ? "removeItem" : "setItem"](key, val); } catch (e) {}
-  }
-  function readStore(kind, key) {
-    try { return (kind === "local" ? window.localStorage : window.sessionStorage).getItem(key); } catch (e) { return null; }
-  }
-  function maybeWelcome() {
-    if (!welcome) return;
-    if (readStore("local", HIDE_KEY) === dateKey()) return;
-    if (readStore("session", SEEN_KEY) === "1") return;
-    store("session", SEEN_KEY, "1");
-    window.setTimeout(function () { openOverlay(welcome); }, 800);
-  }
-  if (welcome) {
-    $$("[data-pop-close]", welcome).forEach(function (el) {
-      el.addEventListener("click", function () { closeOverlay(welcome); });
-    });
-    var todayBtn = $("#popToday");
-    if (todayBtn) {
-      todayBtn.addEventListener("click", function () {
-        store("local", HIDE_KEY, dateKey());
-        closeOverlay(welcome);
-      });
-    }
-    function gotoVisitFromPopup(e) {
-      e.preventDefault();
-      closeOverlay(welcome);
-      var target = document.getElementById("visit");
-      window.setTimeout(function () {
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-        window.setTimeout(function () { var n = $("#fName"); if (n) n.focus({ preventScroll: true }); }, 620);
-      }, 180);
-    }
-    var popCta = $("#popCta");
-    if (popCta) popCta.addEventListener("click", gotoVisitFromPopup);
-    $$("[data-pop-goto]", welcome).forEach(function (el) {
-      el.addEventListener("click", gotoVisitFromPopup);
-    });
   }
 
   /* ------------------------------------------------------------------
@@ -245,10 +195,9 @@
     if (e.key !== "Escape") return;
     if (lightbox && lightbox.classList.contains("open")) { closeOverlay(lightbox); return; }
     if (done && done.classList.contains("open")) { closeOverlay(done); return; }
-    if (welcome && welcome.classList.contains("open")) { closeOverlay(welcome); return; }
     if (drawer && drawer.classList.contains("open")) setMenu(false);
   });
-  [welcome, done, lightbox].forEach(function (el) {
+  [done, lightbox].forEach(function (el) {
     if (!el) return;
     el.addEventListener("keydown", function (e) {
       if (e.key !== "Tab") return;
@@ -511,7 +460,6 @@
      reservation shortcuts (header / drawer / hero / quick bar)
   ------------------------------------------------------------------ */
   $$('a[href="#visit"]').forEach(function (a) {
-    if (a.id === "popCta" || a.hasAttribute("data-pop-goto")) return;
     a.addEventListener("click", function (ev) {
       var target = document.getElementById("visit");
       if (!target) return;
@@ -537,9 +485,4 @@
   ------------------------------------------------------------------ */
   var y = $("#year");
   if (y) y.textContent = String(new Date().getFullYear());
-
-  /* ------------------------------------------------------------------
-     start
-  ------------------------------------------------------------------ */
-  maybeWelcome();
 })();

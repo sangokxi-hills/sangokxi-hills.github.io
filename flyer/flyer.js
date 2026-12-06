@@ -27,7 +27,6 @@
     addr: '인천광역시 부평구 산곡동 43-2',
     addr2: '인천광역시 부평구 산곡동 10번지 일원',
     transit: '7호선 산곡역 6번출구 바로 앞 초역세권',
-    gift: '방문 예약 후 견본주택 방문 시 사은품 증정',
     options: [
       ['천장형 시스템에어컨', 'ac'],
       ['3구 인덕션', 'induction'],
@@ -222,12 +221,6 @@
     /* --- 단지 정보 --- */
     ts(ctx, D.scale + ' · ' + D.moveIn, 620, 1492, { size: 22, weight: 600, color: '#4A5A70', align: 'center', maxW: 1080, minSize: 15 });
 
-    /* --- 사은품 --- */
-    var gr = ctx.createLinearGradient(64, 0, 1176, 0);
-    gr.addColorStop(0, '#EBD3A0'); gr.addColorStop(0.5, '#F3E1B6'); gr.addColorStop(1, '#EBD3A0');
-    fillRR(ctx, 64, 1510, 1112, 54, 12, gr);
-    ts(ctx, D.gift, 620, 1546, { size: 25, weight: 800, color: '#3A2A0C', align: 'center', maxW: 1040, minSize: 16 });
-
     /* --- 푸터 --- */
     ctx.fillStyle = NAVY_DEEP; ctx.fillRect(0, 1572, W, 182);
     ctx.fillStyle = goldGrad(ctx, 0, 0, W, 0); ctx.fillRect(0, 1572, W, 3);
@@ -300,11 +293,6 @@
       diamond(ctx, cx, cy - 8, 6, GOLD);
       ts(ctx, D.options[i][0], cx + 22, cy, { size: 24, weight: 600, color: '#DCE4EF' });
     }
-
-    /* --- 사은품 --- */
-    ctx.strokeStyle = 'rgba(201,162,78,.3)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(240, 1438); ctx.lineTo(1000, 1438); ctx.stroke();
-    ts(ctx, D.gift, 620, 1492, { size: 25, weight: 600, color: '#D9C08B', align: 'center', maxW: 1040, minSize: 16 });
 
     /* --- 푸터 --- */
     ctx.fillStyle = goldGrad(ctx, 0, 0, W, 0); ctx.fillRect(0, 1540, W, 3);
@@ -432,16 +420,21 @@
     ctx.fillStyle = 'rgba(201,162,78,.5)'; ctx.fillRect(412, 930, 2, 32);
     ts(ctx, D.addr, 436, 956, { size: 27, weight: 600, color: '#FFFFFF' });
 
-    /* --- 사은품 --- */
+    /* --- 무상옵션 6종 --- */
     fillRR(ctx, 40, 1004, 1160, 300, 16, '#FEFEFD');
     strokeRR(ctx, 40, 1004, 1160, 300, 16, GOLD, 2.5);
-    contain(ctx, IMG.gift, 56, 1014, 430, 280);
 
-    fillRR(ctx, 726, 1040, 250, 58, 29, goldGrad(ctx, 726, 0, 976, 0));
-    ts(ctx, '방문 시', 851, 1079, { size: 28, weight: 800, color: '#FFFFFF', align: 'center' });
-    ts(ctx, '사은품 증정', 726, 1186, { size: 76, weight: 800, color: NAVY_DEEP, maxW: 460, minSize: 50 });
-    ts(ctx, '방문 예약 후 견본주택을 방문하시면', 726, 1236, { size: 23, weight: 600, color: '#2A3F5F', maxW: 470, minSize: 16 });
-    ts(ctx, '소정의 사은품을 드립니다.', 726, 1272, { size: 23, weight: 600, color: '#2A3F5F', maxW: 470, minSize: 16 });
+    ts(ctx, '무상옵션 6종', 76, 1062, { size: 34, weight: 800, color: NAVY_DEEP });
+    ts(ctx, '계약고객 추가 제공', 1160, 1060, { size: 21, weight: 600, color: '#7E93AE', align: 'right' });
+
+    var optShort = ['시스템에어컨', '3구 인덕션', '식기세척기', '자동중문', '비데일체형', '붙박이장'];
+    var ow = 173, og = 14, ox0 = 40 + (1160 - (ow * 6 + og * 5)) / 2;
+    for (var oi = 0; oi < 6; oi++) {
+      var ox = ox0 + oi * (ow + og), oy = 1086;
+      rrPath(ctx, ox, oy, ow, 142, 10);
+      ctx.save(); ctx.clip(); cover(ctx, IMG[D.options[oi][1]], ox, oy, ow, 142, 0.5); ctx.restore();
+      ts(ctx, optShort[oi], ox + ow / 2, 1262, { size: 19, weight: 700, color: '#2A3F5F', align: 'center', maxW: ow, minSize: 14 });
+    }
 
     /* --- 푸터 --- */
     fillRR(ctx, 40, 1322, 1160, 392, 16, NAVY_DEEP);
@@ -500,8 +493,7 @@
     dishwasher: '../assets/img/bn-dishwasher.webp',
     door: '../assets/img/bn-door.webp',
     bidet: '../assets/img/bn-bidet.webp',
-    closet: '../assets/img/bn-closet.webp',
-    gift: 'img/gift-box.png'
+    closet: '../assets/img/bn-closet.webp'
   };
 
   function loadImages() {
