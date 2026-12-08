@@ -1,4 +1,4 @@
-# https://sangokxi-hills.github.io/robots.txt
+# https://sangokxi.eruda.kr/robots.txt
 # 산곡역 자이 힐스테이트 & 하늘채 — 분양 안내 사이트
 
 User-agent: *
@@ -14,4 +14,4 @@ Allow: /
 User-agent: Daumoa
 Allow: /
 
-Sitemap: https://sangokxi-hills.github.io/sitemap.xml
+Sitemap: https://sangokxi.eruda.kr/sitemap.xml
