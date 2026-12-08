@@ -359,6 +359,35 @@ h2{
 .done p{margin:9px 0 0;font-size:12.6px;line-height:1.7;color:var(--ink-mid);word-break:keep-all}
 .done p b{color:var(--gold-deep)}
 .done p a{font-weight:800;color:var(--ink);border-bottom:1px solid var(--gold);padding-bottom:1px}
+/* 네이버폼 CTA */
+.naverform{display:flex;flex-direction:column;gap:11px;text-align:center}
+.nf-badge{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0 auto;
+  padding:5px 12px;border-radius:999px;background:rgba(3,199,90,.1);border:1px solid rgba(3,199,90,.28);
+  font-size:11.4px;font-weight:800;letter-spacing:-.02em;color:#0B8A43;
+}
+.nf-badge .dot{width:6px;height:6px;border-radius:50%;background:#03C75A;display:inline-block}
+.naverform .nf-go{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:2px}
+.naverform .af-note{font-size:11.4px;line-height:1.6;color:#6E7883}
+.naverform .af-note b{color:var(--gold-deep);font-weight:800}
+.nf-list{
+  list-style:none;margin:2px 0 0;padding:12px 13px;border-radius:12px;text-align:left;
+  background:#F8F6F1;border:1px solid #EAE3D6;display:flex;flex-direction:column;gap:7px;
+}
+.nf-list li{position:relative;padding-left:16px;font-size:11.8px;line-height:1.5;color:#4A5763;letter-spacing:-.01em}
+.nf-list li::before{
+  content:"";position:absolute;left:0;top:5px;width:7px;height:7px;border-radius:50%;
+  background:linear-gradient(155deg,#DEC08B,var(--gold-deep));
+}
+.nf-list li b{color:var(--ink);font-weight:800}
+.nf-tel{
+  display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;border-radius:12px;
+  border:1.5px solid #D8CEBD;background:#fff;color:var(--ink);text-decoration:none;
+  font-size:14px;font-weight:800;letter-spacing:-.03em;
+}
+.nf-tel b{color:var(--gold-deep);font-size:16px;font-weight:900}
+.nf-priv{margin:0;font-size:10.6px;line-height:1.6;color:#8A9099;letter-spacing:-.005em}
+.nf-priv a{color:#6E7883;text-decoration:underline;text-underline-offset:2px}
 @media (max-width:359px){.af-grid2{grid-template-columns:1fr}}
 .visit{
   margin:18px 0 0;padding:16px 17px 15px;border-radius:14px;
@@ -806,65 +835,18 @@ h2{
       <p class="lead">성함·연락처·방문 희망 시간만 남겨주세요. 담당자가 확인해 문자로 방문 시간을 확정해 드리고, 주차등록도 미리 해두겠습니다.</p>
 
       <div class="formcard" id="formcard">
-        <form id="adForm" class="af" novalidate>
-          <div class="af-row">
-            <label for="aName">성함 <i>*</i></label>
-            <input type="text" id="aName" name="name" autocomplete="name" placeholder="예) 홍길동" maxlength="20" required>
-            <p class="err" id="eName" aria-live="polite"></p>
-          </div>
-
-          <div class="af-row">
-            <label for="aPhone">연락처 <i>*</i></label>
-            <input type="tel" id="aPhone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required>
-            <p class="err" id="ePhone" aria-live="polite"></p>
-          </div>
-
-          <div class="af-grid2">
-            <div class="af-row">
-              <label for="aDate">방문 희망 날짜 <i>*</i></label>
-              <select id="aDate" name="date" required>
-                <option value="">선택</option>
-              </select>
-            </div>
-            <div class="af-row">
-              <label for="aSlot">방문 시간대 <i>*</i></label>
-              <select id="aSlot" name="slot" required>
-                <option value="">선택</option>
-                <option>10:00</option><option>11:00</option><option>12:00</option>
-                <option>13:00</option><option>14:00</option><option>15:00</option>
-                <option>16:00</option><option>17:00</option><option>18:00</option>
-              </select>
-            </div>
-          </div>
-          <p class="err" id="eWhen" aria-live="polite"></p>
-
-          <label class="agree" for="aAgree">
-            <input type="checkbox" id="aAgree" required>
-            <span><b>[필수]</b> 개인정보 수집·이용에 동의합니다.
-              <span class="det">수집항목: 성함, 연락처, 방문 희망 날짜·시간 / 이용목적: 방문예약 접수 및 안내 / 보유기간: 방문예약 완료 후 파기 /
-                <a href="/privacy/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">개인정보처리방침</a></span>
-            </span>
-          </label>
-          <p class="err" id="eAgree" aria-live="polite"></p>
-
-          <label class="agree" for="aMarketing">
-            <input type="checkbox" id="aMarketing">
-            <span><b>[선택]</b> 광고성 정보 수신에 동의합니다.
-              <span class="det">동의하지 않으셔도 예약은 정상 접수됩니다. 새 소식·이벤트를 카카오톡·문자로 보내드립니다.</span>
-            </span>
-          </label>
-
-          <p class="err" id="eGuard" aria-live="polite"></p>
-
-          <button type="submit" class="af-submit" id="aSubmit">방문예약 접수하기</button>
-          <p class="af-note">접수 후 5분 내 문자로 방문 시간을 확정해 드립니다.</p>
-        </form>
-
-        <div class="done" id="aDone" hidden>
-          <p class="done-ic" aria-hidden="true">✓</p>
-          <h3>방문예약이 접수되었습니다</h3>
-          <p>담당자가 확인해 <b>5분 내</b> 문자로 방문 시간을 확정해 드립니다.<br>
-          주차등록도 미리 해두겠습니다. 급하시면 <a href="tel:1800-8919">1800-8919</a>로 연락 주세요.</p>
+        <div class="naverform">
+          <p class="nf-badge"><span class="dot" aria-hidden="true"></span>네이버폼으로 30초 접수</p>
+          <a class="af-submit nf-go" href="https://naver.me/Gfrely0Z" target="_blank" rel="noopener">방문예약 네이버폼 바로가기</a>
+          <p class="af-note">버튼을 누르면 네이버폼이 <b>새 창</b>으로 열립니다.<br>성함·연락처·방문 희망 시간을 적어 제출해 주세요.</p>
+          <ul class="nf-list">
+            <li><b>성함·연락처</b>만 있으면 됩니다</li>
+            <li>접수 후 <b>5분 내</b> 문자로 방문 시간 확정</li>
+            <li>방문 시 예약 문자로 <b>주차등록·사은품</b> 제공</li>
+          </ul>
+          <a class="nf-tel" href="tel:1800-8919">전화 한 통으로 예약 <b class="num">1800-8919</b></a>
+          <p class="nf-priv">성함·연락처·방문 희망 일시는 방문예약 안내 목적으로만 사용하고 상담 종료 후 파기합니다.
+            <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침</a></p>
         </div>
       </div>
 
@@ -884,7 +866,7 @@ h2{
           </div>
           <div class="row">
             <dt>방문예약</dt>
-            <dd><a href="#reserve">방문예약 신청서 작성</a><span>접수 후 5분 내 방문 시간을 확정해 드립니다</span></dd>
+            <dd><a href="#reserve">방문예약 네이버폼</a><span>접수 후 5분 내 방문 시간을 확정해 드립니다</span></dd>
           </div>
         </dl>
       </div>
@@ -953,7 +935,7 @@ h2{
 <!-- 하단 고정 CTA : 방문예약 · 전화 -->
 <nav class="bottom" aria-label="빠른 상담">
   <div class="in">
-    <a class="b b--reserve" href="#reserve" aria-label="방문예약 작성하기">
+    <a class="b b--reserve" href="https://naver.me/Gfrely0Z" target="_blank" rel="noopener" aria-label="방문예약 네이버폼 열기">
       <span class="t">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/><path d="m8.6 15 2.1 2.1 4.4-4.4"/></svg>
         방문예약
@@ -973,229 +955,8 @@ h2{
 <script src="/assets/ad-guard.js?v=20261202c"></script>
 
 <script>
-(function () {
-  var GF = {
-    action: "https://docs.google.com/forms/d/e/1FAIpQLSdqUy4WBMFuWrciAhOCYx-BhXFupqbf_LggzlmqCD-ial2TWQ/formResponse",
-    entry: {
-      name: "entry.1323426107",
-      phone: "entry.1738718895",
-      when: "entry.1263458129",
-      agree: "entry.78958199",
-      marketing: "entry.541821447",
-      slot: "entry.555855829",
-      /* 구글폼 [선택] 단문항 '유입경로(자동)' — UTM/Referrer로 판별한 값을 함께 기록 */
-      utm: "entry.116777553"
-    }
-  };
-
-  var form = document.getElementById("adForm");
-  var done = document.getElementById("aDone");
-  var btn = document.getElementById("aSubmit");
-  var fName = document.getElementById("aName");
-  var fPhone = document.getElementById("aPhone");
-  var fDate = document.getElementById("aDate");
-  var fSlot = document.getElementById("aSlot");
-  var fAgree = document.getElementById("aAgree");
-  var fMkt = document.getElementById("aMarketing");
-  var sending = false;
-
-  /* ── 유입경로(UTM·Referrer) 자동 판별 ────────────────────────
-     분양스타 벤치마킹: 광고 최종 URL의 utm_source를 우선 쓰고, 없으면
-     document.referrer로 채널을 추정해 네이버/구글/인스타그램/당근/QR/언론사/
-     직접(링크) 등으로 분류합니다. 결과는 30일간 localStorage에 보관되어
-     페이지를 옮겨 다녀도 같은 값이 구글폼 '유입경로(자동)' 문항으로 전달됩니다.
-     값은 영문·숫자·한글·일부 기호만 남깁니다(주입 방지). */
-  var SRC = (function () {
-    var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "c"];
-    var STORE = "sgxi_src_v1";
-    function clean(v) {
-      return String(v || "").trim().slice(0, 48).replace(/[^0-9A-Za-z\uAC00-\uD7A3._\-]/g, "");
-    }
-    var utm = {};
-    try {
-      var q = new URLSearchParams(location.search);
-      UTM_KEYS.forEach(function (k) {
-        var v = clean(q.get(k));
-        if (v) utm[k] = v;
-      });
-    } catch (e) { utm = {}; }
-
-    var stored = null;
-    try { stored = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e2) { stored = null; }
-    if (stored && (!stored.t || (Date.now() - stored.t) > 30 * 864e5)) stored = null;
-
-    var LABEL = {
-      naver: "네이버", google: "구글", instagram: "인스타그램", ig: "인스타그램",
-      fb: "인스타그램", facebook: "인스타그램", meta: "인스타그램",
-      daangn: "당근", karrot: "당근", kakao: "카카오톡", kakaotalk: "카카오톡",
-      qr: "QR", offline: "QR", youtube: "유튜브", yt: "유튜브",
-      blog: "블로그", press: "언론사", news: "언론사", sms: "문자", mms: "문자"
-    };
-    function fromSource(s) {
-      var k = String(s || "").toLowerCase();
-      return LABEL[k] || clean(s);
-    }
-    function fromRef(r) {
-      if (!r) return "";
-      var h = "";
-      try { h = new URL(r).hostname.replace(/^www\./, ""); } catch (e) { return ""; }
-      if (/(^|\.)naver\.com$|naver\.me$/.test(h)) return h.indexOf("blog.") === 0 ? "네이버블로그" : "네이버";
-      if (/(^|\.)google\./.test(h)) return "구글";
-      if (/(^|\.)instagram\.com$|(^|\.)facebook\.com$|fb\.me$/.test(h)) return "인스타그램";
-      if (/(^|\.)daangn\.com$|karrotmarket\.com$/.test(h)) return "당근";
-      if (/(^|\.)kakao\.com$/.test(h)) return "카카오톡";
-      if (/(^|\.)youtube\.com$|youtu\.be$/.test(h)) return "유튜브";
-      if (/(^|\.)tistory\.com$/.test(h)) return "블로그";
-      if (/(^|\.)daum\.net$|(^|\.)nate\.com$/.test(h)) return "다음";
-      return h.slice(0, 24);
-    }
-
-    var label = "", detail = "";
-    if (utm.utm_source) {
-      label = fromSource(utm.utm_source);
-      var bits = [];
-      ["utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) { if (utm[k]) bits.push(utm[k]); });
-      detail = bits.join("·");
-    } else if (stored && stored.label) {
-      label = stored.label;
-      detail = stored.detail || "";
-    } else {
-      label = fromRef(document.referrer) || "직접(링크)";
-    }
-    var value = (label + (detail ? "·" + detail : "")).slice(0, 40);
-    try {
-      if (utm.utm_source || !stored) {
-        localStorage.setItem(STORE, JSON.stringify({ label: label, detail: detail, utm: utm, t: Date.now() }));
-      }
-    } catch (e3) {}
-    return { value: value, label: label, utm: utm };
-  })();
-
-  /* 오늘부터 30일치 날짜를 목록으로 채움 (달력 위젯 없이 한 번에 선택) */
-  (function () {
-    var DAY = ["일", "월", "화", "수", "목", "금", "토"];
-    var now = new Date();
-    for (var i = 0; i < 30; i++) {
-      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-      var y = d.getFullYear();
-      var m = String(d.getMonth() + 1).padStart(2, "0");
-      var dd = String(d.getDate()).padStart(2, "0");
-      var opt = document.createElement("option");
-      opt.value = y + "-" + m + "-" + dd;
-      opt.textContent = (i === 0 ? "오늘 " : i === 1 ? "내일 " : "") +
-        (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + DAY[d.getDay()] + ")";
-      fDate.appendChild(opt);
-    }
-  })();
-
-  function err(input, id, msg) {
-    if (input) input.setAttribute("aria-invalid", msg ? "true" : "false");
-    var el = document.getElementById(id);
-    if (el) el.textContent = msg || "";
-    return !msg;
-  }
-
-  fPhone.addEventListener("input", function () {
-    var n = fPhone.value.replace(/\D/g, "").slice(0, 11);
-    if (n.length > 7) fPhone.value = n.slice(0, 3) + "-" + n.slice(3, n.length - 4) + "-" + n.slice(-4);
-    else if (n.length > 3) fPhone.value = n.slice(0, 3) + "-" + n.slice(3);
-    else fPhone.value = n;
-  });
-
-  function checkName() {
-    var v = fName.value.trim();
-    if (!v) return err(fName, "eName", "성함을 입력해 주세요.");
-    if (v.length < 2) return err(fName, "eName", "성함을 2자 이상 입력해 주세요.");
-    return err(fName, "eName", "");
-  }
-  function checkPhone() {
-    var v = fPhone.value.trim();
-    if (!v) return err(fPhone, "ePhone", "연락처를 입력해 주세요.");
-    if (!/^0\d{1,2}-\d{3,4}-\d{4}$/.test(v)) return err(fPhone, "ePhone", "연락처 형식을 확인해 주세요. (예: 010-1234-5678)");
-    return err(fPhone, "ePhone", "");
-  }
-  function checkWhen() {
-    var ok = true;
-    if (!fDate.value) ok = err(null, "eWhen", "방문 희망 날짜를 선택해 주세요.");
-    else if (!fSlot.value) ok = err(null, "eWhen", "방문 시간대를 선택해 주세요.");
-    else ok = err(null, "eWhen", "");
-    return ok;
-  }
-  function checkAgree() {
-    if (!fAgree.checked) return err(null, "eAgree", "개인정보 수집·이용에 동의해 주세요.");
-    return err(null, "eAgree", "");
-  }
-
-  fName.addEventListener("blur", checkName);
-  fPhone.addEventListener("blur", checkPhone);
-  fDate.addEventListener("change", checkWhen);
-  fSlot.addEventListener("change", checkWhen);
-  fAgree.addEventListener("change", checkAgree);
-
-  function body() {
-    var parts = [];
-    function add(k, v) { parts.push(encodeURIComponent(k) + "=" + encodeURIComponent(v)); }
-    var d = fDate.value.split("-");
-    var t = fSlot.value.split(":");
-    add(GF.entry.name, fName.value.trim());
-    add(GF.entry.phone, fPhone.value.trim());
-    add(GF.entry.when + "_year", d[0]);
-    add(GF.entry.when + "_month", String(parseInt(d[1], 10)));
-    add(GF.entry.when + "_day", String(parseInt(d[2], 10)));
-    add(GF.entry.when + "_hour", String(parseInt(t[0], 10)));
-    add(GF.entry.when + "_minute", "0");
-    add(GF.entry.agree, "동의합니다");
-    add(GF.entry.slot, fSlot.value);
-    if (GF.entry.utm && SRC.value) add(GF.entry.utm, SRC.value);
-    if (fMkt.checked) add(GF.entry.marketing, "동의합니다");
-    add("fvv", "1");
-    add("pageHistory", "0");
-    return parts.join("&");
-  }
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (sending) return;
-    var ok = checkName() && checkPhone() && checkWhen();
-    ok = checkAgree() && ok;
-    if (!ok) {
-      var bad = form.querySelector('[aria-invalid="true"]');
-      if (bad) bad.focus();
-      return;
-    }
-    /* 같은 기기 중복 제출·폼 도배 차단 (실제 고객은 10분 뒤 다시 접수 가능) */
-    var g = (window.SGXIGuard && SGXIGuard.gate) ? SGXIGuard.gate(fPhone.value) : { ok: true };
-    if (!g.ok) {
-      var gm = document.getElementById("eGuard");
-      if (gm) {
-        gm.textContent = g.msg || "";
-        gm.scrollIntoView({ block: "center", behavior: "smooth" });
-      }
-      return;
-    }
-
-    sending = true;
-    btn.setAttribute("aria-busy", "true");
-    btn.textContent = "접수 중…";
-
-    fetch(GF.action, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-      body: body()
-    }).then(function () {
-      if (window.SGXIGuard && SGXIGuard.lead) SGXIGuard.lead(fPhone.value);
-      form.hidden = true;
-      done.hidden = false;
-      done.scrollIntoView({ block: "center", behavior: "smooth" });
-    }).catch(function () {
-      sending = false;
-      btn.removeAttribute("aria-busy");
-      btn.textContent = "방문예약 접수하기";
-      err(null, "eAgree", "접수하지 못했습니다. 잠시 후 다시 시도하시거나 1800-8919로 연락 주세요.");
-    });
-  });
-})();
+/* 방문예약 접수는 네이버폼(https://naver.me/Gfrely0Z)에서 진행됩니다.
+   섹션의 CTA 버튼이 네이버폼을 새 창으로 엽니다. (사이트 내 접수 폼 없음) */
 </script>
 
 <!-- ============================================================

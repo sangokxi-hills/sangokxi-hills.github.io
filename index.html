@@ -739,7 +739,7 @@
         </button>
         <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">
           <div class="inner">
-            이 페이지의 <b>방문예약 폼</b>에 성함·연락처·희망 방문일과 시간을 남겨주시면 접수 후 담당자가 확인하여 안내드립니다. 전화(<b class="num">1800-8919</b>)로도 바로 예약하실 수 있습니다.
+            이 페이지의 <b>방문예약 네이버폼</b>에 성함·연락처·희망 방문일과 시간을 남겨주시면 접수 후 담당자가 확인하여 안내드립니다. 전화(<b class="num">1800-8919</b>)로도 바로 예약하실 수 있습니다.
             <span class="sub">견본주택은 인천광역시 부평구 산곡동 43-2, 7호선 산곡역 6번 출구 인근이며 운영시간은 매일 10:00 ~ 18:00입니다.</span>
           </div>
         </div>
@@ -790,64 +790,21 @@
         <ul class="visit-blocks">
           <li><span class="k">견본주택</span><span class="v">인천광역시 부평구 산곡동 43-2<span>7호선 산곡역 6번 출구 인근 · 사업지 인천 부평구 산곡동 10번지 일원</span></span></li>
           <li><span class="k">상담시간</span><span class="v">전화 상담 09:00 ~ 21:00<span>견본주택 방문은 10:00 ~ 18:00 (방문예약은 이 시간 내에서 선택)</span></span></li>
-          <li><span class="k">방문예약</span><span class="v">오른쪽 신청서 작성 또는 전화 <b class="num">1800-8919</b><span>접수 후 5분 내 방문 시간을 확정해 드립니다. 주차등록도 미리 해두겠습니다.</span></span></li>
+          <li><span class="k">방문예약</span><span class="v">오른쪽 네이버폼 버튼 또는 전화 <b class="num">1800-8919</b><span>접수 후 5분 내 방문 시간을 확정해 드립니다. 주차등록도 미리 해두겠습니다.</span></span></li>
         </ul>
       </div>
 
       <div class="form-card rv d1">
         <img class="form-logo" src="assets/img/form-logo.png" alt="산곡역 자이 힐스테이트 하늘채" width="3155" height="243" loading="lazy">
         <h3>방문예약 신청</h3>
-        <p class="hint">아래 정보를 입력해 주시면 방문예약이 접수됩니다.</p>
+        <p class="hint">네이버폼에서 성함·연락처·방문 희망 시간을 남겨주시면 방문예약이 접수됩니다.</p>
 
-        <form id="visitForm" novalidate>
-          <div class="form-grid">
-            <div class="field">
-              <label for="fName">성함 <span class="req">*</span></label>
-              <input type="text" id="fName" name="name" autocomplete="name" placeholder="예) 홍길동" maxlength="20" required>
-              <p class="err" id="eName" aria-live="polite"></p>
-            </div>
-            <div class="field">
-              <label for="fPhone">연락처 <span class="req">*</span></label>
-              <input type="tel" id="fPhone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required>
-              <p class="err" id="ePhone" aria-live="polite"></p>
-            </div>
-            <div class="field">
-              <label for="fDate">희망 방문일 <span class="req">*</span></label>
-              <input type="date" id="fDate" name="date" required>
-              <p class="err" id="eDate" aria-live="polite"></p>
-            </div>
-            <div class="field">
-              <label for="fTime">희망 시간 <span class="req">*</span></label>
-              <select id="fTime" name="time" required>
-                <option value="">선택해 주세요</option>
-                <option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option>
-                <option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option>
-                <option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option>
-                <option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option>
-                <option>18:00</option>
-              </select>
-              <p class="err" id="eTime" aria-live="polite"></p>
-            </div>
-
-            <div class="consent">
-              <label for="fAgree">
-                <input type="checkbox" id="fAgree" name="agree" required>
-                <span class="txt">
-                  <b>[필수]</b> 개인정보 수집·이용에 동의합니다.
-                  <span class="detail">수집항목: 성함, 연락처, 희망 방문일·시간 / 이용목적: 분양 상담 및 방문예약 안내 / 보유기간: 상담 종료 후 파기 /
-                    <a href="/privacy/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">개인정보처리방침 자세히 보기</a></span>
-                </span>
-              </label>
-              <p class="err" id="eAgree" aria-live="polite"></p>
-            </div>
-
-            <div class="form-submit">
-              <p class="err" id="eGuard" aria-live="polite"></p>
-              <button type="submit" class="btn btn--gold btn--block" id="fSubmit">방문예약 신청하기</button>
-              <p class="form-foot">제출하시면 방문예약이 접수되며, 담당자가 순차적으로 안내드립니다.</p>
-            </div>
-          </div>
-        </form>
+        <div class="naver-form">
+          <a class="btn btn--gold btn--block" href="https://naver.me/Gfrely0Z" target="_blank" rel="noopener">방문예약 네이버폼 바로가기</a>
+          <p class="naver-note">버튼을 누르면 <b>네이버폼</b>이 새 창으로 열립니다.<br>성함·연락처·방문 희망 시간을 적어 제출하시면 방문예약이 접수됩니다.</p>
+          <a class="btn btn--line btn--block" href="tel:1800-8919">전화로 바로 예약 <b class="num">1800-8919</b></a>
+          <p class="form-foot">성함·연락처·방문 희망 일시는 방문예약 안내 목적으로만 사용하고 상담 종료 후 파기합니다.<br><a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침 보기</a></p>
+        </div>
       </div>
     </div>
   </div>
