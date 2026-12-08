@@ -87,15 +87,36 @@
      reveal
   ------------------------------------------------------------------ */
   var revealEls = $$(".rv");
-  if ("IntersectionObserver" in window) {
-    var rvObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); rvObs.unobserve(en.target); }
+  /* 안전 원칙: 본문을 숨기는 일은 이 스크립트가 살아 있을 때만 일어난다.
+     CSS에는 .rv 를 숨기는 규칙이 없으므로 site.js 가 늦게/아예 로드되지 않아도
+     모든 섹션이 처음부터 그대로 보인다. 여기서는 화면 아래(아직 안 보이는) 항목에만
+     .rv--wait 를 붙여 스크롤 시 부드럽게 나타나게 하고, 4초 뒤에는 무조건 전부 표시한다. */
+  var waitEls = [];
+  if (revealEls.length) {
+    if ("IntersectionObserver" in window) {
+      var vh = window.innerHeight || document.documentElement.clientHeight || 700;
+      waitEls = revealEls.filter(function (el) {
+        /* 화면에 1px도 걸치지 않은 항목만 감춘다(스크롤 중 로드돼도 깜박임 없게) */
+        return el.getBoundingClientRect().top >= vh;
       });
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.05 });
-    revealEls.forEach(function (el) { rvObs.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("in"); });
+      waitEls.forEach(function (el) { el.classList.add("rv--wait"); });
+      var rvObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.remove("rv--wait");
+            en.target.classList.add("in");
+            rvObs.unobserve(en.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.05 });
+      waitEls.forEach(function (el) { rvObs.observe(el); });
+      /* 이중 안전장치: 관찰이 어떤 이유로든 동작하지 않아도 본문이 숨은 채 남지 않게 */
+      setTimeout(function () {
+        waitEls.forEach(function (el) { el.classList.remove("rv--wait"); el.classList.add("in"); });
+      }, 4000);
+    } else {
+      revealEls.forEach(function (el) { el.classList.add("in"); });
+    }
   }
 
   /* ------------------------------------------------------------------
