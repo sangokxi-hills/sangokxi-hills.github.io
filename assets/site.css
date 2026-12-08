@@ -626,13 +626,6 @@ h1,h2,h3,h4,h5,p{margin:0}
 .form-submit{grid-column:1/-1;margin-top:6px}
 .form-submit .btn{font-size:18px;min-height:60px}
 .form-foot{font-size:12px;color:var(--sub-2);text-align:center;margin-top:10px;line-height:1.55;font-weight:500}
-/* 방문예약 → 네이버폼 CTA */
-.naver-form{margin-top:20px;display:grid;gap:11px}
-.naver-form .btn{font-size:17px;min-height:58px;border-radius:12px}
-.naver-form .naver-note{margin:0;font-size:13px;line-height:1.68;color:var(--sub);font-weight:500;text-align:center;letter-spacing:-.01em}
-.naver-form .naver-note b{color:var(--coral-2);font-weight:800}
-.naver-form .form-foot{margin:2px 0 0;font-size:11.5px;line-height:1.65;color:var(--sub-2)}
-.naver-form .form-foot a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 
 /* popup / done modal */
 .pop{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:.32s}
