@@ -366,10 +366,20 @@
       });
     }
 
-    // earliest visit date = today
+    // 오늘부터 14일치 날짜를 드롭다운으로 채움 (달력 위젯 없이 한 번에 선택)
     (function () {
+      var DAY = ["일", "월", "화", "수", "목", "금", "토"];
       var now = new Date();
-      fDate.min = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+      for (var i = 0; i < 14; i++) {
+        var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, "0");
+        var dd = String(d.getDate()).padStart(2, "0");
+        var opt = document.createElement("option");
+        opt.value = y + "-" + m + "-" + dd;
+        opt.textContent = y + "-" + m + "-" + dd + " (" + DAY[d.getDay()] + ")";
+        fDate.appendChild(opt);
+      }
     })();
 
     function setErr(input, errEl, msg) {
@@ -391,12 +401,11 @@
         return setErr(fPhone, $("#ePhone"), "");
       },
       date: function () {
-        if (!fDate.value) return setErr(fDate, $("#eDate"), "희망 방문일을 선택해 주세요.");
-        if (fDate.min && fDate.value < fDate.min) return setErr(fDate, $("#eDate"), "오늘 이후 날짜를 선택해 주세요.");
+        if (!fDate.value) return setErr(fDate, $("#eDate"), "방문 희망일을 선택해 주세요.");
         return setErr(fDate, $("#eDate"), "");
       },
       time: function () {
-        if (!fTime.value) return setErr(fTime, $("#eTime"), "희망 시간을 선택해 주세요.");
+        if (!fTime.value) return setErr(fTime, $("#eTime"), "방문 시간대를 선택해 주세요.");
         return setErr(fTime, $("#eTime"), "");
       },
       agree: function () {
@@ -471,7 +480,7 @@
       }).then(function () {
         sending = false;
         submitBtn.disabled = false;
-        submitBtn.textContent = "방문예약 신청하기";
+        submitBtn.innerHTML = '방문 예약 접수 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
         openOverlay(done);
       });
     });

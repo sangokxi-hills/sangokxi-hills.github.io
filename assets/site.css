@@ -618,13 +618,14 @@ h1,h2,h3,h4,h5,p{margin:0}
 .field input[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:var(--wine);background:#FFF7F8}
 .err{font-size:12.5px;color:var(--wine);min-height:0;line-height:1.5;font-weight:600}
 .consent{grid-column:1/-1;margin-top:2px}
-.consent label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.consent label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper-2)}
 .consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--coral);flex:none}
 .consent .txt{font-size:13px;line-height:1.6;color:#3B4753;font-weight:600}
 .consent .txt b{color:var(--coral-2)}
 .consent .detail{display:block;font-size:11.5px;color:var(--sub);margin-top:4px;line-height:1.6;font-weight:500}
 .form-submit{grid-column:1/-1;margin-top:6px}
-.form-submit .btn{font-size:18px;min-height:60px}
+.form-submit .btn{font-size:18px;min-height:60px;border-radius:999px}
+.form-submit .btn svg{width:19px;height:19px}
 .form-foot{font-size:12px;color:var(--sub-2);text-align:center;margin-top:10px;line-height:1.55;font-weight:500}
 
 /* popup / done modal */

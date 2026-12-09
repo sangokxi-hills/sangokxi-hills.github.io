@@ -339,12 +339,14 @@ h2{
 .agree b{color:var(--gold-deep);font-weight:900}
 .agree .det{display:block;margin-top:3px;font-size:10.6px;font-weight:500;color:#7A8794;line-height:1.55}
 .af-submit{
-  margin-top:3px;min-height:54px;border:0;border-radius:13px;
+  margin-top:3px;min-height:56px;border:0;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
   background:linear-gradient(162deg,#DEC08B 0%,var(--gold) 46%,#AE8751 100%);
   color:#25190A;font-family:inherit;font-size:16.5px;font-weight:900;letter-spacing:-.03em;
   box-shadow:0 10px 22px -14px rgba(168,127,63,.9),inset 0 0 0 1px rgba(255,240,214,.5);
   cursor:pointer;transition:transform .18s var(--ease),opacity .18s var(--ease);
 }
+.af-submit svg{width:18px;height:18px;flex:none}
 .af-submit:active{transform:scale(.985)}
 .af-submit[aria-busy=true]{opacity:.7;pointer-events:none}
 
@@ -847,16 +849,12 @@ h2{
           </label>
           <p class="err" id="eAgree" aria-live="polite"></p>
 
-          <label class="agree" for="aMarketing">
-            <input type="checkbox" id="aMarketing">
-            <span><b>[선택]</b> 광고성 정보 수신에 동의합니다.
-              <span class="det">동의하지 않으셔도 예약은 정상 접수됩니다. 새 소식·이벤트를 카카오톡·문자로 보내드립니다.</span>
-            </span>
-          </label>
-
           <p class="err" id="eGuard" aria-live="polite"></p>
 
-          <button type="submit" class="af-submit" id="aSubmit">방문예약 접수하기</button>
+          <button type="submit" class="af-submit" id="aSubmit">
+            방문 예약 접수
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
           <p class="af-note">접수 후 5분 내 문자로 방문 시간을 확정해 드립니다.</p>
         </form>
 
@@ -981,7 +979,6 @@ h2{
       phone: "entry.1738718895",
       when: "entry.1263458129",
       agree: "entry.78958199",
-      marketing: "entry.541821447",
       slot: "entry.555855829",
       /* 구글폼 [선택] 단문항 '유입경로(자동)' — UTM/Referrer로 판별한 값을 함께 기록 */
       utm: "entry.116777553"
@@ -996,7 +993,6 @@ h2{
   var fDate = document.getElementById("aDate");
   var fSlot = document.getElementById("aSlot");
   var fAgree = document.getElementById("aAgree");
-  var fMkt = document.getElementById("aMarketing");
   var sending = false;
 
   /* ── 유입경로(UTM·Referrer) 자동 판별 ────────────────────────
@@ -1071,19 +1067,18 @@ h2{
     return { value: value, label: label, utm: utm };
   })();
 
-  /* 오늘부터 30일치 날짜를 목록으로 채움 (달력 위젯 없이 한 번에 선택) */
+  /* 오늘부터 14일치 날짜를 목록으로 채움 (달력 위젯 없이 한 번에 선택) */
   (function () {
     var DAY = ["일", "월", "화", "수", "목", "금", "토"];
     var now = new Date();
-    for (var i = 0; i < 30; i++) {
+    for (var i = 0; i < 14; i++) {
       var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
       var y = d.getFullYear();
       var m = String(d.getMonth() + 1).padStart(2, "0");
       var dd = String(d.getDate()).padStart(2, "0");
       var opt = document.createElement("option");
       opt.value = y + "-" + m + "-" + dd;
-      opt.textContent = (i === 0 ? "오늘 " : i === 1 ? "내일 " : "") +
-        (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + DAY[d.getDay()] + ")";
+      opt.textContent = y + "-" + m + "-" + dd + " (" + DAY[d.getDay()] + ")";
       fDate.appendChild(opt);
     }
   })();
@@ -1147,7 +1142,6 @@ h2{
     add(GF.entry.agree, "동의합니다");
     add(GF.entry.slot, fSlot.value);
     if (GF.entry.utm && SRC.value) add(GF.entry.utm, SRC.value);
-    if (fMkt.checked) add(GF.entry.marketing, "동의합니다");
     add("fvv", "1");
     add("pageHistory", "0");
     return parts.join("&");
@@ -1191,7 +1185,7 @@ h2{
     }).catch(function () {
       sending = false;
       btn.removeAttribute("aria-busy");
-      btn.textContent = "방문예약 접수하기";
+      btn.innerHTML = '방문 예약 접수 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
       err(null, "eAgree", "접수하지 못했습니다. 잠시 후 다시 시도하시거나 1800-8919로 연락 주세요.");
     });
   });
