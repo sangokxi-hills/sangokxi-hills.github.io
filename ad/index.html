@@ -823,7 +823,7 @@ h2{
 
           <div class="af-grid2">
             <div class="af-row">
-              <label for="aDate">방문 희망 날짜 <i>*</i></label>
+              <label for="aDate">방문 희망일 <i>*</i></label>
               <select id="aDate" name="date" required>
                 <option value="">선택</option>
               </select>
@@ -1111,7 +1111,7 @@ h2{
   }
   function checkWhen() {
     var ok = true;
-    if (!fDate.value) ok = err(null, "eWhen", "방문 희망 날짜를 선택해 주세요.");
+    if (!fDate.value) ok = err(null, "eWhen", "방문 희망일을 선택해 주세요.");
     else if (!fSlot.value) ok = err(null, "eWhen", "방문 시간대를 선택해 주세요.");
     else ok = err(null, "eWhen", "");
     return ok;
