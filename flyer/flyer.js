@@ -190,7 +190,7 @@
     strokeRR(ctx, 64, 776, 1112, 284, 22, '#EFDCB4', 2);
     ts(ctx, '분양 계약금', 620, 852, { size: 32, weight: 700, color: '#8A6B2B', align: 'center', ls: 3 });
     ts(ctx, '5%', 620, 1000, { size: 132, weight: 800, color: goldGrad(ctx, 0, 900, 0, 1010), align: 'center' });
-    ts(ctx, '1차 계약금 1,000만 원 정액제', 620, 1044, { size: 30, weight: 700, color: '#1B3A63', align: 'center', maxW: 900, minSize: 20 });
+    ts(ctx, '1차 계약금 500만 원 정액제', 620, 1044, { size: 30, weight: 700, color: '#1B3A63', align: 'center', maxW: 900, minSize: 20 });
 
     /* --- 비규제 / 거주의무 --- */
     var c1 = '비규제지역', c2 = '거주의무 없음';
@@ -268,7 +268,7 @@
     /* --- 계약금 --- */
     ts(ctx, '분양 계약금', 620, 846, { size: 29, weight: 700, color: GOLD, align: 'center', ls: 6 });
     ts(ctx, '5%', 620, 1008, { size: 186, weight: 800, color: goldGrad(ctx, 0, 880, 0, 1008), align: 'center' });
-    ts(ctx, '1차 계약금 1,000만 원 정액제', 620, 1062, { size: 30, weight: 600, color: '#E9DFC8', align: 'center', maxW: 900, minSize: 20 });
+    ts(ctx, '1차 계약금 500만 원 정액제', 620, 1062, { size: 30, weight: 600, color: '#E9DFC8', align: 'center', maxW: 900, minSize: 20 });
 
     /* --- 조건 칩 --- */
     var c1 = '비규제지역', c2 = '거주의무 없음';
