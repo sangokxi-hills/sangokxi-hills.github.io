@@ -167,8 +167,11 @@
         window.setTimeout(function () {
           var fr = field.getBoundingClientRect();
           var top = offsetFor(field);
-          if (fr.bottom < top || fr.top > window.innerHeight - 24) {
-            var y = window.pageYOffset + fr.top - top - 24;
+          /* 라벨까지 고정 퀵바(약 113px) 아래에 보이도록 라벨 높이만큼 여유를 더한다 */
+          var lab = field.id ? document.querySelector('label[for="' + field.id + '"]') : null;
+          var cushion = 24 + (lab ? lab.getBoundingClientRect().height + 6 : 0);
+          if (fr.bottom < top || fr.top > window.innerHeight - cushion) {
+            var y = window.pageYOffset + fr.top - top - cushion;
             try { window.scrollTo({ top: y, behavior: "smooth" }); } catch (e3) { window.scrollTo(0, y); }
           }
         }, 700);

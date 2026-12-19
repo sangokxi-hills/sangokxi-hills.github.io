@@ -738,6 +738,8 @@ h1,h2,h3,h4,h5,p{margin:0}
 }
 @media (max-width:1024px){
   :root{--hd:64px}
+  /* 방문예약 CTA 착지 보정: 고정 헤더(64) + 퀵바(약 50) = 약 114px 아래로 폼 카드·첫 입력칸이 보이도록 */
+  #visit .form-card,#visitForm,#fName{scroll-margin-top:124px}
   .hdr-nav{display:none}
   .hdr-toggle{display:flex}
   .hdr-cta .btn{display:none}

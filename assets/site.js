@@ -461,6 +461,7 @@
 
       sendReservation(payload).then(function () {
         if (window.SGXIGuard && SGXIGuard.lead) SGXIGuard.lead(payload.phone);
+        if (window.SGXI_GA4 && SGXI_GA4.lead) SGXI_GA4.lead("visit_form");
         doneTitle.textContent = "방문예약이 접수되었습니다";
         doneSub.innerHTML = "담당자가 확인 후 순차적으로 연락드립니다.<br>급하신 경우 분양문의 <b class=\"num\">1800-8919</b>로 연락 주세요.";
         form.reset();
@@ -478,15 +479,77 @@
 
   /* ------------------------------------------------------------------
      reservation shortcuts (header / drawer / hero / quick bar)
+     · 모바일(≤1024px)은 1열 배치라 #visit 섹션 상단에는 안내 블록만 보이고
+       폼 카드는 1화면 아래에 있다 → .form-card를 고정 헤더+퀵바 아래로 바로 스크롤.
+     · 데스크톱(2단 배치)은 기존처럼 #visit 섹션 상단으로 이동.
   ------------------------------------------------------------------ */
+  var IS_MOBILE = "(max-width:1024px)";
+  function topChromeHeight() {
+    var h = 0;
+    var hd = $(".hdr") || $("header");
+    var qb = $(".qbar");
+    if (hd && hd.getBoundingClientRect) h += hd.getBoundingClientRect().height;
+    if (qb && window.getComputedStyle && window.getComputedStyle(qb).position === "sticky") {
+      h += qb.getBoundingClientRect().height;
+    }
+    return h;
+  }
+  function visitOffset(el) {
+    var off = 0, v;
+    try { v = parseFloat(window.getComputedStyle(el).scrollMarginTop); if (v > 0) off = v; } catch (e) {}
+    var chrome = topChromeHeight() + 10;
+    return chrome > off ? chrome : off;
+  }
+  function jumpToY(y) {
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, y);
+    root.style.scrollBehavior = prev;
+  }
+  function scrollToVisitForm(smooth) {
+    var visit = document.getElementById("visit");
+    if (!visit) return null;
+    if (!window.matchMedia || !window.matchMedia(IS_MOBILE).matches) {
+      visit.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+      return visit;
+    }
+    var card = $(".form-card", visit) || $("#fName") || visit;
+    var y = Math.max(0, card.getBoundingClientRect().top + window.pageYOffset - visitOffset(card));
+    if (smooth) {
+      try { window.scrollTo({ top: y, behavior: "smooth" }); } catch (e) { jumpToY(y); }
+    } else {
+      jumpToY(y);
+    }
+    return card;
+  }
+  var visitTimer = 0, visitTimer2 = 0;
   $$('a[href="#visit"]').forEach(function (a) {
     a.addEventListener("click", function (ev) {
-      var target = document.getElementById("visit");
-      if (!target) return;
+      var visit = document.getElementById("visit");
+      if (!visit) return;
       ev.preventDefault();
       if (drawer && drawer.classList.contains("open")) setMenu(false);
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-      window.setTimeout(function () { var n = $("#fName"); if (n) n.focus({ preventScroll: true }); }, 700);
+      scrollToVisitForm(true);
+
+      function settle() {
+        if (window.matchMedia && window.matchMedia(IS_MOBILE).matches) {
+          var card = $(".form-card", visit);
+          if (card) {
+            /* 등장 애니메이션(translateY 20px)·이미지 로딩으로 위치가 바뀌면 한 번 더 보정 */
+            var want = card.getBoundingClientRect().top + window.pageYOffset - visitOffset(card);
+            if (Math.abs(want - window.pageYOffset) > 6) scrollToVisitForm(false);
+          }
+        }
+      }
+      window.clearTimeout(visitTimer);
+      window.clearTimeout(visitTimer2);
+      visitTimer = window.setTimeout(function () {
+        settle();
+        var n = $("#fName");
+        if (n) n.focus({ preventScroll: true });
+      }, 750);
+      visitTimer2 = window.setTimeout(settle, 1400);
     });
   });
 

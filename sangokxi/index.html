@@ -24,6 +24,15 @@
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<!-- Google tag (gtag.js) — GA4 sangokxi.eruda.kr -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E1BHB1ELSY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E1BHB1ELSY');
+</script>
 <style>
 /* ==========================================================================
    산곡역 자이 힐스테이트 하늘채 — 분양 홍보 랜딩페이지
@@ -673,6 +682,8 @@ ul,ol{list-style:none}
 }
 @media (max-width:1024px){
   :root{--header-h:76px}
+  /* 방문예약 CTA 착지 보정: 고정 헤더(약 76px) 아래로 폼 카드·첫 입력칸이 보이도록 */
+  #contact .form-card,#visitForm,#fName{scroll-margin-top:88px}
   .hd-nav{display:none}
   .hd-toggle{display:flex}
   .hd-cta .btn{display:none}
@@ -897,7 +908,7 @@ ul,ol{list-style:none}
           </dl>
           <dl>
             <dt>견본주택</dt>
-            <dd>인천광역시 부평구 산곡동 43-2번지</dd>
+            <dd>산곡역 6번 출구 인근 (상세 위치는 방문예약 후 안내)</dd>
           </dl>
           <dl>
             <dt>시행 · 시공</dt>
@@ -1308,7 +1319,7 @@ ul,ol{list-style:none}
         <ul class="ct-blocks">
           <li>
             <span class="k">견본주택</span>
-            <span class="v">인천광역시 부평구 산곡동 43-2번지<span>사업지 · 인천광역시 부평구 산곡동 10번지 일원</span></span>
+            <span class="v">산곡역 6번 출구 인근<span>상세 위치는 방문예약 후 안내 · 사업지 · 인천광역시 부평구 산곡동 10번지 일원</span></span>
           </li>
           <li>
             <span class="k">상담시간</span>
@@ -1412,7 +1423,7 @@ ul,ol{list-style:none}
       </div>
       <div>
         <dt>견본주택</dt>
-        <dd>인천광역시 부평구 산곡동 43-2번지</dd>
+        <dd>산곡역 6번 출구 인근 (상세 위치는 방문예약 후 안내)</dd>
       </div>
       <div>
         <dt>분양문의</dt>
@@ -1469,7 +1480,7 @@ ul,ol{list-style:none}
     <dl class="modal-list" id="modalSummary"></dl>
     <div class="modal-note">
       <b>상담 전화</b> <span class="num">1800-8919</span><br>
-      견본주택 · 인천광역시 부평구 산곡동 43-2번지 (10:00 ~ 18:00)
+      견본주택 · 산곡역 6번 출구 인근 · 상세 위치는 방문예약 후 안내 (10:00 ~ 18:00)
     </div>
     <div class="modal-actions">
       <a class="btn btn--gold" href="tel:1800-8919">전화로 상담하기</a>
@@ -1849,6 +1860,7 @@ ul,ol{list-style:none}
 
     sendReservation(payload).then(function () {
       setSendResult(true);
+      if (window.SGXI_GA4 && SGXI_GA4.lead) SGXI_GA4.lead("visit_form");
       form.reset();
     }, function () {
       setSendResult(false);
@@ -1860,12 +1872,55 @@ ul,ol{list-style:none}
   });
 
   /* ---------------- reservation shortcuts ---------------- */
+  /* 모바일(≤1024px)은 1열 배치라 #contact 섹션 상단이 아니라 폼 카드로 바로 스크롤 */
+  var IS_MOBILE = "(max-width:1024px)";
+  function topChromeH() {
+    var hd = $("#header") || $("header");
+    return hd ? hd.getBoundingClientRect().height : 0;
+  }
+  function ctOffset(card) {
+    var off = 0, v;
+    try { v = parseFloat(window.getComputedStyle(card).scrollMarginTop); if (v > 0) off = v; } catch (e) {}
+    var chrome = topChromeH() + 10;
+    return chrome > off ? chrome : off;
+  }
+  function jumpToY(y) {
+    var root = document.documentElement, prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, y);
+    root.style.scrollBehavior = prev;
+  }
+  function scrollToContactForm(smooth) {
+    var sec = document.getElementById("contact");
+    if (!sec) return null;
+    if (!window.matchMedia || !window.matchMedia(IS_MOBILE).matches) {
+      sec.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+      return sec;
+    }
+    var card = $(".form-card", sec) || $("#fName") || sec;
+    var y = Math.max(0, card.getBoundingClientRect().top + window.pageYOffset - ctOffset(card));
+    if (smooth) { try { window.scrollTo({ top: y, behavior: "smooth" }); } catch (e2) { jumpToY(y); } }
+    else jumpToY(y);
+    return card;
+  }
+  var ctTimer = 0, ctTimer2 = 0;
   $$('.qb-cta, .hd-cta .btn, .hero-actions a[href="#contact"]').forEach(function (a) {
     a.addEventListener("click", function (ev) {
       ev.preventDefault();
-      var target = document.getElementById("contact");
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      window.setTimeout(function () { if (fName) fName.focus({ preventScroll: true }); }, 620);
+      scrollToContactForm(true);
+      function settle() {
+        if (window.matchMedia && window.matchMedia(IS_MOBILE).matches) {
+          var card = $("#contact .form-card");
+          if (card) {
+            var want = card.getBoundingClientRect().top + window.pageYOffset - ctOffset(card);
+            if (Math.abs(want - window.pageYOffset) > 6) scrollToContactForm(false);
+          }
+        }
+        if (fName) fName.focus({ preventScroll: true });
+      }
+      window.clearTimeout(ctTimer); window.clearTimeout(ctTimer2);
+      ctTimer = window.setTimeout(settle, 700);
+      ctTimer2 = window.setTimeout(settle, 1400);
     });
   });
 
@@ -1874,5 +1929,6 @@ ul,ol{list-style:none}
   if (copy) copy.textContent = copy.textContent.replace("2026", String(new Date().getFullYear()));
 })();
 </script>
+<script src="/assets/ga4-events.js?v=20261218" defer></script>
 </body>
 </html>
